@@ -1,6 +1,6 @@
 use std::num::NonZeroU64;
 
-use crate::{Event, EventResponse, LifecycleEvent};
+use crate::{Event, EventContext, EventResponse, LifecycleEvent};
 
 /// Identificador estável atribuído pelo hospedeiro.
 ///
@@ -74,6 +74,15 @@ pub trait Widget {
 
     /// Trata um evento encaminhado pelo hospedeiro.
     fn handle_event(&mut self, event: Event<'_>) -> EventResponse<Self::Action>;
+
+    /// Trata um evento do roteador e, quando necessário, pede captura do ponteiro.
+    fn handle_routed_event(
+        &mut self,
+        event: Event<'_>,
+        _context: &mut EventContext,
+    ) -> EventResponse<Self::Action> {
+        self.handle_event(event)
+    }
 
     /// Expõe os dados específicos que o renderizador precisa para desenhar.
     fn view(&self) -> Self::View<'_>;

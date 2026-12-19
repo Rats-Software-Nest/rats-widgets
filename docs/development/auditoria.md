@@ -24,4 +24,6 @@ A API mantém os nomes e os tipos de entrada usados pelos consumidores. Após a 
 
 O núcleo ganhou contratos para identificação, propriedades, estado de interação, eventos, ações, ciclo de vida e renderização. Ele reutiliza os tipos de entrada do rats-input e recebe ponteiros em coordenadas lógicas. Um teste de integração implementa um componente e um renderizador sem Ratatui ou wgpu. A fachada TUI mantém os componentes existentes.
 
-A fase 3 usa esses contratos para encaminhar eventos e coordenar foco e captura de entrada.
+## Fase 3
+
+O `EventRouter` usa os contratos do núcleo para propagar eventos entre widgets montados. A navegação por Tab segue a ordem fornecida pelo hospedeiro. A captura mantém o encaminhamento ao widget que consumiu o pressionamento, inclusive fora de sua área. Eventos de teclado e ponteiro podem acionar a lógica do componente e gerar ações tipadas. A suíte cobre os fluxos com um hospedeiro em memória. Os contratos de geometria e layout continuam previstos na fase 4.
