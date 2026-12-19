@@ -31,3 +31,7 @@ O `EventRouter` usa os contratos do núcleo para propagar eventos entre widgets 
 ## Fase 4
 
 O crate `rats-widgets-layout` resolve tamanhos e posições em unidades lógicas. Linhas, colunas e grades compartilham as regras de distribuição de espaço. `Viewport` calcula o recorte após a rolagem, e `CellMetrics` converte posições e áreas para índices de células. Os testes cobrem composição de layouts, limites de tamanho, áreas visíveis e conversões em bordas fracionárias. O hospedeiro pode usar a geometria resultante com o roteador da Fase 3. A fachada TUI continua usando os tipos Ratatui existentes.
+
+## Fase 5
+
+O núcleo ganhou o módulo `theme`, com papéis semânticos, estados visuais, regras por classe e estado, cadeias de fallback e tipografia. Ele depende do rats-assets na revisão estável da `main` para a fonte oficial e as cores da identidade, e continua sem Ratatui. O backend TUI converte o `rats_theme::Theme` estável e as prévias das seis famílias adicionais para esses estilos. Os testes cobrem leitura de cores, fallbacks, precedência de estados, herança de classes, personalização e a equivalência com o estilo do `Button` existente. Os componentes TUI mantêm a API e a aparência. Os 60 papéis do rats Original v1 dependem da promoção da branch `feat/rats-original-v1` do rats-theme para a `main`.

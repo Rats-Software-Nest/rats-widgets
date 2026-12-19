@@ -8,6 +8,7 @@ mod palette;
 mod raster;
 mod syntax;
 mod text;
+pub mod theme;
 
 pub use button::Button;
 pub use dialog::{Confirm, Confirmation};

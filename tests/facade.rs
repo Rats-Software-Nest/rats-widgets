@@ -23,3 +23,20 @@ fn layout_is_available_through_the_facade() {
     let bounds = rats_widgets::layout::Rect::new(0.0, 0.0, 12.0, 4.0).unwrap();
     assert_eq!(bounds.size().width(), 12.0);
 }
+
+#[test]
+fn theme_contracts_are_available_without_a_backend() {
+    use rats_widgets::core::theme::{Token, VisualState, WidgetTheme};
+
+    let theme = WidgetTheme::default();
+    let style = theme.resolve_named("button", VisualState::default());
+    assert_eq!(style.foreground, theme.palette.color(Token::PrimaryAction));
+}
+
+#[cfg(feature = "tui")]
+#[test]
+fn tui_theme_adapter_reads_the_rats_theme() {
+    let theme = rats_widgets::tui::theme::family("rats-original").unwrap();
+    assert_eq!(theme.id, "rats-original");
+    assert!(theme.palette.missing_tokens().is_empty());
+}
