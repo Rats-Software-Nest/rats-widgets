@@ -23,4 +23,6 @@ frame.render_widget(
 
 A aplicação decide quando mover o foco, tratar um clique ou executar a ação. Para personalizar estilos, forneça um `rats_theme::Theme` com os papéis usados pelo componente. O botão lê `focus` ou `primary_action` e usa a cor base se o papel estiver ausente.
 
+Ao editar texto, encaminhe os eventos normalizados ao método `input` de `TextField` ou `TextArea`. O retorno informa se o componente consumiu o evento. A paleta de comandos recebe também a lista de comandos e devolve a ação de navegação, seleção ou cancelamento.
+
 Para usar a fachada sem Ratatui, desative as features padrão e selecione, quando necessário, `layout`, `gui` ou `accessibility`. Consulte [a arquitetura](../architecture/workspace.md) para a disponibilidade de cada módulo.

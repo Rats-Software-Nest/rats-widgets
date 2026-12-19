@@ -13,3 +13,5 @@ rats-theme = { path = "../../../rats-theme", version = "0.1.0" }
 rats-input = { path = "../../../rats-input", version = "0.1.0" }
 pulldown-cmark = { version = "0.13", default-features = false }
 syntect = { version = "5.3", default-features = false, features = ["default-syntaxes", "regex-fancy"] }
+unicode-segmentation = "1.13"
+unicode-width = "0.2"
