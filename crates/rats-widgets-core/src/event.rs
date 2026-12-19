@@ -17,6 +17,8 @@ pub enum Event<'a> {
     },
     /// Evento do ponteiro com coordenadas lógicas locais.
     Pointer(PointerEvent),
+    /// Captura cancelada antes da soltura do botão que a iniciou.
+    PointerCaptureLost(PointerButton),
     /// Estado de foco atribuído pelo hospedeiro.
     FocusChanged(bool),
 }

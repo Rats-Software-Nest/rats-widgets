@@ -2,7 +2,7 @@
 
 | Crate | Seleção na fachada | Estado |
 | --- | --- | --- |
-| `rats-widgets-core` | Sempre disponível como `core` | Contratos de componentes, estado, entrada e renderização. |
+| `rats-widgets-core` | Sempre disponível como `core` | Contratos de componentes e renderização, roteamento de entrada, foco e captura. |
 | `rats-widgets-layout` | `layout` | Estrutura para geometria gráfica, células e conversões explícitas da fase 4. |
 | `rats-widgets-tui` | `tui` habilitada por padrão | Componentes Ratatui e adaptação dos eventos de menu e confirmação. |
 | `rats-widgets-gui` | `gui` | Estrutura para o backend gráfico livre previsto na fase 8. |
@@ -12,4 +12,4 @@ A fachada depende do núcleo e dos crates selecionados. O núcleo depende de rat
 
 Os manifests mantêm as dependências rats por caminho para compartilhar a identidade Rust de `Theme` e `Event` com aplicações que usam esses mesmos repositórios irmãos. Trocar apenas este manifesto para dependências Git criaria instâncias incompatíveis dos tipos. O CI e o script de preparação buscam a tag estável `v0.1.0` do rats-input e conferem o commit registrado em `.github/dependencies.lock`. O rats-theme usa o commit estável da `main` registrado no mesmo arquivo. `Cargo.lock` fixa as dependências do registro e as versões resolvidas.
 
-O backend TUI recebe dados e renderiza em células. A aplicação ou seu backend mantém controle de eventos, foco e sessões. O armazenamento, os caminhos de log e a retenção pertencem à aplicação. A biblioteca ainda não usa rats-logging. Os componentes atuais não escrevem arquivos de log nem enviam dados externamente.
+O `EventRouter` usa a hierarquia, a ordem de foco e a geometria fornecidas pelo hospedeiro. Ele encaminha eventos e devolve ações tipadas para a aplicação. Os componentes da fachada TUI continuam recebendo eventos pelas APIs Ratatui existentes, com foco e sessões a cargo da aplicação ou de seu backend. O armazenamento, os caminhos de log e a retenção pertencem à aplicação. A biblioteca ainda não usa rats-logging. Os componentes atuais não escrevem arquivos de log nem enviam dados externamente.
