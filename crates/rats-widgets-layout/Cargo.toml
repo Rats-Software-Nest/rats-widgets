@@ -1,0 +1,8 @@
+[package]
+name = "rats-widgets-layout"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Fundação para posicionamento em unidades gráficas ou células de terminal."
+repository.workspace = true
+publish.workspace = true

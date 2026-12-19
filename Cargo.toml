@@ -1,12 +1,39 @@
-[package]
-name = "rats-widgets"
+[workspace]
+members = [
+    "crates/rats-widgets-core",
+    "crates/rats-widgets-layout",
+    "crates/rats-widgets-tui",
+    "crates/rats-widgets-gui",
+    "crates/rats-widgets-accessibility",
+]
+resolver = "3"
+
+[workspace.package]
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.92"
-description = "Componentes Ratatui temáticos para aplicações rats"
 repository = "https://github.com/Rats-Software-Nest/rats-widgets"
 publish = false
 
+[package]
+name = "rats-widgets"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Fachada do toolkit de interfaces do ecossistema rats"
+repository.workspace = true
+publish.workspace = true
+
+[features]
+default = ["tui"]
+tui = ["dep:rats-widgets-tui"]
+layout = ["dep:rats-widgets-layout"]
+gui = ["dep:rats-widgets-gui"]
+accessibility = ["dep:rats-widgets-accessibility"]
+
 [dependencies]
-ratatui = { version = "0.30.2", default-features = false, features = ["std"] }
-rats-theme = { path = "../rats-theme", version = "0.1.0" }
+rats-widgets-core = { path = "crates/rats-widgets-core" }
+rats-widgets-layout = { path = "crates/rats-widgets-layout", optional = true }
+rats-widgets-tui = { path = "crates/rats-widgets-tui", optional = true }
+rats-widgets-gui = { path = "crates/rats-widgets-gui", optional = true }
+rats-widgets-accessibility = { path = "crates/rats-widgets-accessibility", optional = true }

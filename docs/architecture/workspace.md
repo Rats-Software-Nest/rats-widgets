@@ -1,0 +1,15 @@
+# Workspace e dependências
+
+| Crate | Seleção na fachada | Estado |
+| --- | --- | --- |
+| `rats-widgets-core` | Sempre disponível como `core` | Estrutura para os contratos de comportamento e estado da fase 2. |
+| `rats-widgets-layout` | `layout` | Estrutura para geometria gráfica, células e conversões explícitas da fase 4. |
+| `rats-widgets-tui` | `tui` habilitada por padrão | Componentes Ratatui e adaptação dos eventos de menu e confirmação. |
+| `rats-widgets-gui` | `gui` | Estrutura para o backend gráfico livre previsto na fase 8. |
+| `rats-widgets-accessibility` | `accessibility` | Estrutura para semântica, navegação e foco. |
+
+A fachada depende do núcleo e dos crates selecionados. O backend TUI depende de Ratatui, rats-theme e rats-input, além dos parsers usados em Markdown e sintaxe. Os demais crates estão independentes nesta fase. A feature `gui` hoje seleciona um crate compilável que ainda aguarda os contratos de renderização livre do rats-wgpu. O exemplo gráfico existente em rats-wgpu usa Ratatui e continua consumindo a feature `tui`.
+
+Os manifests mantêm as dependências rats por caminho para compartilhar a identidade Rust de `Theme` e `Event` com aplicações que usam esses mesmos repositórios irmãos. Trocar apenas este manifesto para dependências Git criaria instâncias incompatíveis dos tipos. O CI clona os repositórios oficiais nos commits estáveis listados em `.github/dependencies.lock`, usando hashes confirmados na `main` enquanto não há tags estáveis. `Cargo.lock` fixa as dependências do registro e as versões resolvidas.
+
+O backend TUI recebe dados e renderiza em células. A aplicação ou seu backend mantém controle de eventos, foco e sessões. O armazenamento, os caminhos de log e a retenção pertencem à aplicação. A biblioteca ainda não usa rats-logging. Os componentes atuais não escrevem arquivos de log nem enviam dados externamente.
