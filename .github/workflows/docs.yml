@@ -1,0 +1,66 @@
+name: Documentation
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+    branches: [develop, main]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: rats-widgets
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: rats-widgets
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: bash .github/scripts/checkout-dependencies.sh
+      - run: python -m pip install -r docs/requirements.txt
+      - run: bash .github/scripts/build-docs.sh docs/_build/html
+
+  publish:
+    needs: docs
+    if: github.repository == 'Rats-Software-Nest/rats-widgets' && ((github.event_name == 'push' && github.ref == 'refs/heads/develop') || github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/develop'))
+    runs-on: ubuntu-latest
+    concurrency:
+      group: rats-widgets-pages
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: develop
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/configure-pages@v5
+      - run: |
+          RATS_WIDGETS_RELEASE_TAGS="$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[] | select(.draft == false and .prerelease == false) | .tag_name')"
+          export RATS_WIDGETS_RELEASE_TAGS
+          bash .github/scripts/assemble-pages.sh site
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        id: deployment

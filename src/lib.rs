@@ -1,54 +1,16 @@
-//! Componentes pequenos sobre widgets nativos do Ratatui.
+//! Fachada do toolkit de interfaces do ecossistema rats.
+//!
+//! A feature padrão `tui` expõe os componentes Ratatui também na raiz.
+//! Desative as features padrão para selecionar apenas os módulos necessários.
 
-use ratatui::{
-    buffer::Buffer,
-    layout::Rect,
-    style::Modifier,
-    widgets::{Paragraph, Widget},
-};
-use rats_theme::Theme;
-
-/// Botão visual. A aplicação controla foco e ativação por meio do backend de entrada.
-pub struct Button<'a> {
-    pub label: &'a str,
-    pub theme: &'a Theme,
-    pub focused: bool,
-}
-
-impl Widget for Button<'_> {
-    fn render(self, area: Rect, buffer: &mut Buffer) {
-        let mut style = self.theme.base_style().add_modifier(Modifier::BOLD);
-        let role = if self.focused {
-            "focus"
-        } else {
-            "primary_action"
-        };
-        if let Some(color) = self.theme.ui(role) {
-            style = style.fg(color);
-        }
-        Paragraph::new(format!("[ {} ]", self.label))
-            .style(style)
-            .centered()
-            .render(area, buffer);
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn focused_button_uses_the_theme_focus_color() {
-        let area = Rect::new(0, 0, 6, 1);
-        let mut buffer = Buffer::empty(area);
-        let theme = Theme::original();
-        Button {
-            label: "OK",
-            theme: &theme,
-            focused: true,
-        }
-        .render(area, &mut buffer);
-        assert_eq!(buffer[(0, 0)].symbol(), "[");
-        assert_eq!(Some(buffer[(0, 0)].fg), theme.ui("focus"));
-    }
-}
+#[cfg(feature = "accessibility")]
+pub use rats_widgets_accessibility as accessibility;
+pub use rats_widgets_core as core;
+#[cfg(feature = "gui")]
+pub use rats_widgets_gui as gui;
+#[cfg(feature = "layout")]
+pub use rats_widgets_layout as layout;
+#[cfg(feature = "tui")]
+pub use rats_widgets_tui as tui;
+#[cfg(feature = "tui")]
+pub use rats_widgets_tui::*;

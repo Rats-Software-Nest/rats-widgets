@@ -1,0 +1,36 @@
+:root {
+    color-scheme: dark;
+    --rats-background: #28211c;
+    --rats-surface: #322a24;
+    --rats-border: #50443a;
+    --rats-text: #ebdbb2;
+    --rats-accent: #d79921;
+    --rats-link: #83a598;
+    --rats-mono: "Monaspice Xe Nerd Font Mono", "MonaspiceXe Nerd Font Mono", monospace;
+}
+
+body, div.body, .sphinxsidebar, div.sphinxsidebar a, div.sphinxsidebar input {
+    background: var(--rats-background);
+    color: var(--rats-text);
+    font-family: var(--rats-mono);
+}
+
+div.body :is(h1, h2, h3, h4), div.sphinxsidebar :is(h3, h4), h1.logo a {
+    color: var(--rats-accent);
+    font-family: var(--rats-mono);
+}
+
+div.body a, div.sphinxsidebar a, div.footer a {
+    color: var(--rats-link);
+    border-color: var(--rats-border);
+}
+
+pre, tt, code, .highlight, div.admonition, div.footer {
+    font-family: var(--rats-mono);
+    background: var(--rats-surface);
+    color: var(--rats-text);
+}
+
+div.highlight pre {
+    background: var(--rats-surface);
+}
