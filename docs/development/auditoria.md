@@ -14,7 +14,7 @@ A API mantém os nomes e os tipos de entrada usados pelos consumidores. Após a 
 
 ## Dependências e sequência
 
-- **rats-input e rats-theme.** A revisão estável `002243d` do rats-input fornece `Event::Text` e mantém `Event::Paste` e os eventos de teclado. O CI usa essa revisão para validar `TextField`, `TextArea` e `CommandPalette`. Os 60 papéis cromáticos e as famílias de tema completas têm evolução própria em rats-theme.
+- **rats-input e rats-theme.** A tag estável `v0.1.0` do rats-input, no commit `c13b9e2`, fornece `Event::Text` e mantém `Event::Paste` e os eventos de teclado. O CI usa essa revisão para validar `TextField`, `TextArea` e `CommandPalette`. Os 60 papéis cromáticos e as famílias de tema completas têm evolução própria em rats-theme.
 - **rats-wgpu e rats-terminal.** A integração existente usa a grade Ratatui. A API estável observada de rats-wgpu não fornece o renderer independente necessário ao backend GUI. A integração de sessões em `TerminalView` depende dos contratos do núcleo de terminal.
 - **rats-core, rats-runtime, rats-assets e rats-config.** Há código no checkout. A migração inicial do backend usa os tipos já necessários. Os contratos de ciclo de vida, recursos compartilhados e configuração serão avaliados nas fases correspondentes.
 - **rats-logging e rats-security.** O repositório consultado de rats-logging oferece documentação inicial. O checkout contém a especificação de rats-security. API utilizável por este workspace ainda não foi verificada.
