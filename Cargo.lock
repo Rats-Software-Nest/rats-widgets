@@ -513,6 +513,9 @@ version = "0.1.0"
 [[package]]
 name = "rats-widgets-core"
 version = "0.1.0"
+dependencies = [
+ "rats-input",
+]
 
 [[package]]
 name = "rats-widgets-gui"
