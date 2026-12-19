@@ -487,12 +487,25 @@ name = "rats-assets"
 version = "0.1.0"
 
 [[package]]
-name = "rats-input"
+name = "rats-core"
 version = "0.1.0"
 
 [[package]]
-name = "rats-theme"
+name = "rats-input"
+version = "0.1.1"
+
+[[package]]
+name = "rats-runtime"
 version = "0.1.0"
+dependencies = [
+ "ratatui",
+ "rats-core",
+ "rats-input",
+]
+
+[[package]]
+name = "rats-theme"
+version = "0.1.1"
 dependencies = [
  "ratatui",
  "serde",
@@ -503,6 +516,9 @@ dependencies = [
 name = "rats-widgets"
 version = "0.1.0"
 dependencies = [
+ "ratatui",
+ "rats-input",
+ "rats-theme",
  "rats-widgets-accessibility",
  "rats-widgets-core",
  "rats-widgets-gui",
@@ -536,9 +552,12 @@ version = "0.1.0"
 dependencies = [
  "pulldown-cmark",
  "ratatui",
+ "rats-core",
  "rats-input",
+ "rats-runtime",
  "rats-theme",
  "rats-widgets-core",
+ "rats-widgets-layout",
  "syntect",
  "unicode-segmentation",
  "unicode-width",

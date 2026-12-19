@@ -8,6 +8,7 @@
 - A Fase 3 adiciona propagação de eventos, foco, navegação com Tab e Shift+Tab, ações tipadas e captura do ponteiro ao núcleo.
 - A Fase 4 disponibiliza `rats_widgets::layout` com dimensionamento por restrições, linhas, colunas, grades, rolagem, recorte e conversão para células.
 - A Fase 5 adiciona `rats_widgets::core::theme` com tokens semânticos, estados visuais, regras de estilo personalizáveis, fallbacks de cores e tipografia do rats-assets. `rats_widgets::tui::theme` converte o `rats_theme::Theme` e as seis famílias adicionais para esses estilos.
+- A Fase 6 integra o backend TUI ao núcleo: `CellInput` traduz a entrada do rats-input, `HitRegions` fornece teste de acerto e coordenadas locais, `TextRenderer` implementa o `Renderer` do núcleo com temas, `ColorDepth` adapta cores para terminais de 256 e 16 cores e `write_ansi` imprime quadros. O exemplo `tui_snapshot` e um teste com o rats-runtime cobrem o fluxo completo. As dependências passam a usar o rats-input `v0.1.1` e o rats-theme `0.1.1` com o rats Original v1.
 - O CI valida a base estável das dependências, a MSRV e as combinações de features. A documentação usa Sphinx, MyST e Rustdoc.
 - `TextField`, `TextArea` e `CommandPalette` estão disponíveis pela fachada TUI e recebem texto confirmado e colagem da versão estável `v0.1.0` do rats-input.
 

@@ -106,10 +106,11 @@ Material definem cinco papéis. Os demais vêm dos fallbacks.
 
 ## Limitações
 
-- A revisão estável do rats-theme na `main` define 26 cores e 15 papéis de
-  interface. Os 60 papéis do rats Original v1 estão em uma branch do rats-theme
-  ainda não promovida. `Token` é `non_exhaustive` para receber os novos papéis
-  quando essa versão chegar à `main`.
+- O rats-theme 0.1.1 na `main` traz os 60 papéis do rats Original v1. As
+  consultas `ui` e `syntax` usadas pela paleta já devolvem as cores v1. Os 15
+  `Token` cobrem os papéis de interface. Os demais papéis ficam disponíveis por
+  `rats_theme::Theme::role(categoria, papel)`. Levá-los ao núcleo exige uma API
+  do rats-theme que liste os papéis, e `Token` é `non_exhaustive` para isso.
 - As variantes completas das seis famílias adicionais ainda não foram definidas
   no rats-theme.
 - Os componentes TUI existentes continuam recebendo `&rats_theme::Theme` e

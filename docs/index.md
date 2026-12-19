@@ -12,6 +12,7 @@ architecture/workspace
 reference/core
 reference/layout
 reference/theme
+reference/backend-tui
 reference/api
 development/validacao
 development/auditoria
