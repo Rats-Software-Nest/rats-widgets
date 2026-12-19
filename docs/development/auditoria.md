@@ -20,4 +20,8 @@ A API mantém os nomes e os tipos de entrada usados pelos consumidores. Após a 
 - **rats-logging e rats-security.** O repositório consultado de rats-logging oferece documentação inicial. O checkout contém a especificação de rats-security. API utilizável por este workspace ainda não foi verificada.
 - **rats-docs e workflows compartilhados.** A consulta ao repositório rats-docs retornou 404 e a árvore de `Rats-Software-Nest/.github` não continha workflows reutilizáveis. A configuração documental local usa a especificação aprovada e pode ser substituída pela infraestrutura comum quando estiver disponível.
 
-A fase 2 começa pelos contratos independentes de backend conforme o prompt arquivado.
+## Fase 2
+
+O núcleo ganhou contratos para identificação, propriedades, estado de interação, eventos, ações, ciclo de vida e renderização. Ele reutiliza os tipos de entrada do rats-input e recebe ponteiros em coordenadas lógicas. Um teste de integração implementa um componente e um renderizador sem Ratatui ou wgpu. A fachada TUI mantém os componentes existentes.
+
+A fase 3 usa esses contratos para encaminhar eventos e coordenar foco e captura de entrada.
