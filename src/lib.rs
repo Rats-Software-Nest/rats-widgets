@@ -52,3 +52,8 @@ mod tests {
         assert_eq!(Some(buffer[(0, 0)].fg), theme.ui("focus"));
     }
 }
+
+mod raster;
+pub use raster::Raster;
+mod text;
+pub use text::{TextArea, TextField};

@@ -374,6 +374,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "rats-input"
+version = "0.1.0"
+
+[[package]]
 name = "rats-theme"
 version = "0.1.0"
 dependencies = [
@@ -387,7 +391,10 @@ name = "rats-widgets"
 version = "0.1.0"
 dependencies = [
  "ratatui",
+ "rats-input",
  "rats-theme",
+ "unicode-segmentation",
+ "unicode-width",
 ]
 
 [[package]]
