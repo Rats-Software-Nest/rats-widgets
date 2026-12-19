@@ -1,6 +1,6 @@
 # Desenvolvimento e validação
 
-Mantenha o clone de referência em `develop` e use um worktree próprio para cada implementação. Abra PR para `develop` e obtenha aprovação e sucesso dos checks exigidos. A promoção de `develop` para `main` passa por outro PR.
+Mantenha o clone de referência em `develop` e use um worktree próprio para cada implementação. Abra um PR para `develop`, revise o diff final e aguarde os checks exigidos. O autor pode fazer a revisão do próprio diff, e o GitHub exige zero aprovações de terceiros. A promoção de `develop` para `main` passa por outro PR com os checks aplicáveis.
 
 Em um checkout com as dependências preparadas, execute:
 
