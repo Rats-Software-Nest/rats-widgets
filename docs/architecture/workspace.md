@@ -2,7 +2,7 @@
 
 | Crate | Seleção na fachada | Estado |
 | --- | --- | --- |
-| `rats-widgets-core` | Sempre disponível como `core` | Contratos de componentes e renderização, roteamento de entrada, foco, captura e temas semânticos. |
+| `rats-widgets-core` | Sempre disponível como `core` | Contratos de componentes e renderização, roteamento de entrada, foco, captura, temas semânticos e componentes básicos. |
 | `rats-widgets-layout` | `layout` | Motor de layout com linhas, colunas, grades, recorte, rolagem e conversão para células. |
 | `rats-widgets-tui` | `tui` habilitada por padrão | Componentes Ratatui, conversão do rats-theme, tradução da entrada, teste de acerto, renderização do núcleo e compatibilidade de cores. |
 | `rats-widgets-gui` | `gui` | Estrutura para o backend gráfico livre previsto na fase 8. |

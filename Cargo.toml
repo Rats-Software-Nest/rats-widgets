@@ -46,3 +46,7 @@ rats-theme = { path = "../rats-theme", version = "0.1.0" }
 [[example]]
 name = "tui_snapshot"
 required-features = ["tui"]
+
+[[example]]
+name = "tui_components"
+required-features = ["tui"]

@@ -2,6 +2,7 @@
 
 mod button;
 pub mod color;
+pub mod components;
 mod dialog;
 pub mod input;
 mod markdown;
@@ -16,6 +17,7 @@ pub mod theme;
 
 pub use button::Button;
 pub use color::ColorDepth;
+pub use components::Draw;
 pub use dialog::{Confirm, Confirmation};
 pub use input::CellInput;
 pub use markdown::{Media, markdown, media};
