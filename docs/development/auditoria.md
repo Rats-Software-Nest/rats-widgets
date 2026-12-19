@@ -27,3 +27,7 @@ O núcleo ganhou contratos para identificação, propriedades, estado de intera�
 ## Fase 3
 
 O `EventRouter` usa os contratos do núcleo para propagar eventos entre widgets montados. A navegação por Tab segue a ordem fornecida pelo hospedeiro. A captura mantém o encaminhamento ao widget que consumiu o pressionamento, inclusive fora de sua área. Eventos de teclado e ponteiro podem acionar a lógica do componente e gerar ações tipadas. A suíte cobre os fluxos com um hospedeiro em memória. Os contratos de geometria e layout continuam previstos na fase 4.
+
+## Fase 4
+
+O crate `rats-widgets-layout` resolve tamanhos e posições em unidades lógicas. Linhas, colunas e grades compartilham as regras de distribuição de espaço. `Viewport` calcula o recorte após a rolagem, e `CellMetrics` converte posições e áreas para índices de células. Os testes cobrem composição de layouts, limites de tamanho, áreas visíveis e conversões em bordas fracionárias. O hospedeiro pode usar a geometria resultante com o roteador da Fase 3. A fachada TUI continua usando os tipos Ratatui existentes.

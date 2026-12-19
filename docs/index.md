@@ -10,6 +10,7 @@ Componentes reutilizáveis para interfaces do ecossistema rats. A biblioteca ofe
 guide/uso
 architecture/workspace
 reference/core
+reference/layout
 reference/api
 development/validacao
 development/auditoria
