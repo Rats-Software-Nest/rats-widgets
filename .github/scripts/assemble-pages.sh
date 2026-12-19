@@ -15,7 +15,7 @@ build_version() {
     (
         cd "$checkout"
         bash .github/scripts/checkout-dependencies.sh
-        python -m venv "$scratch/$version/venv"
+        python3 -m venv "$scratch/$version/venv"
         source "$scratch/$version/venv/bin/activate"
         python -m pip install -r docs/requirements.txt
         bash .github/scripts/build-docs.sh "$destination/$version" "$version"
