@@ -23,7 +23,7 @@ python -m pip install -r docs/requirements.txt
 bash .github/scripts/build-docs.sh docs/_build/html
 ```
 
-O check `Sphinx and Rustdoc` trata avisos como erros. O workflow do Pages monta a documentação `develop/` e os diretórios de versões estáveis a partir das tags `vX.Y.Z` publicadas no histórico de `main` que já contêm a infraestrutura documental. A publicação ocorre após integração em `develop` ou publicação de uma release.
+O check `docs` trata avisos como erros. O workflow do Pages monta a documentação `develop/` e os diretórios de versões estáveis a partir das tags `vX.Y.Z` publicadas no histórico de `main` que já contêm a infraestrutura documental. A publicação ocorre após integração em `develop` ou publicação de uma release.
 
 ## Licença
 

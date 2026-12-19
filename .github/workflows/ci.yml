@@ -9,8 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  rust:
-    name: Rust (${{ matrix.os }})
+  check:
     strategy:
       fail-fast: false
       matrix:
@@ -33,18 +32,9 @@ jobs:
       - run: cargo clippy --workspace --all-targets --all-features --locked --jobs 5 -- -D warnings
       - run: cargo test --workspace --all-features --locked --jobs 5
       - run: bash .github/scripts/check-features.sh
-
-  msrv:
-    name: Rust 1.92
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: rats-widgets
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          path: rats-widgets
-          persist-credentials: false
-      - run: bash .github/scripts/checkout-dependencies.sh
-      - run: rustup toolchain install 1.92.0 --profile minimal
-      - run: cargo +1.92.0 test --workspace --all-features --locked --jobs 5
+      - name: Instalar toolchain da MSRV
+        if: matrix.os == 'ubuntu-latest'
+        run: rustup toolchain install 1.92.0 --profile minimal
+      - name: Testar com Rust 1.92
+        if: matrix.os == 'ubuntu-latest'
+        run: cargo +1.92.0 test --workspace --all-features --locked --jobs 5
