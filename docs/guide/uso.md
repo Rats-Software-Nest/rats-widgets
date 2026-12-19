@@ -21,7 +21,7 @@ frame.render_widget(
 );
 ```
 
-A aplicação decide quando mover o foco, tratar um clique ou executar a ação. Para personalizar estilos, forneça um `rats_theme::Theme` com os papéis usados pelo componente. O botão lê `focus` ou `primary_action` e usa a cor base se o papel estiver ausente.
+A aplicação decide quando mover o foco, tratar um clique ou executar a ação. Para personalizar estilos, forneça um `rats_theme::Theme` com os papéis usados pelo componente. O botão lê `focus` ou `primary_action` e usa a cor base se o papel estiver ausente. Para novos componentes e renderizadores, use `rats_widgets::tui::theme::widget_theme` e as regras descritas em [Temas e recursos](../reference/theme.md).
 
 Ao editar texto, encaminhe os eventos normalizados ao método `input` de `TextField` ou `TextArea`. O retorno informa se o componente consumiu o evento. A paleta de comandos recebe também a lista de comandos e devolve a ação de navegação, seleção ou cancelamento.
 

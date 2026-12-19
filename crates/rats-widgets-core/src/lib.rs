@@ -4,9 +4,13 @@
 //! que interpreta as ações devolvidas.
 //! O renderizador recebe uma visão dos dados para o desenho. O núcleo
 //! compartilha teclas, botões e modificadores com o rats-input.
+//!
+//! O módulo [`theme`] descreve tokens semânticos, estados visuais e regras de
+//! estilo que os backends convertem para o destino de desenho.
 
 mod event;
 mod router;
+pub mod theme;
 mod widget;
 
 pub use event::{Event, EventResponse, LifecycleEvent, PointerAction, PointerEvent};

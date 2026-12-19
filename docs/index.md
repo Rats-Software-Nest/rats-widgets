@@ -11,6 +11,7 @@ guide/uso
 architecture/workspace
 reference/core
 reference/layout
+reference/theme
 reference/api
 development/validacao
 development/auditoria
