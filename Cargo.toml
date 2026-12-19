@@ -37,3 +37,12 @@ rats-widgets-layout = { path = "crates/rats-widgets-layout", optional = true }
 rats-widgets-tui = { path = "crates/rats-widgets-tui", optional = true }
 rats-widgets-gui = { path = "crates/rats-widgets-gui", optional = true }
 rats-widgets-accessibility = { path = "crates/rats-widgets-accessibility", optional = true }
+
+[dev-dependencies]
+ratatui = { version = "0.30.2", default-features = false, features = ["std"] }
+rats-input = { path = "../rats-input", version = "0.1.0" }
+rats-theme = { path = "../rats-theme", version = "0.1.0" }
+
+[[example]]
+name = "tui_snapshot"
+required-features = ["tui"]

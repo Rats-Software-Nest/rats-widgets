@@ -25,4 +25,6 @@ A aplicação decide quando mover o foco, tratar um clique ou executar a ação.
 
 Ao editar texto, encaminhe os eventos normalizados ao método `input` de `TextField` ou `TextArea`. O retorno informa se o componente consumiu o evento. A paleta de comandos recebe também a lista de comandos e devolve a ação de navegação, seleção ou cancelamento.
 
+Para usar o roteador de eventos do núcleo em um terminal, consulte [Backend TUI](../reference/backend-tui.md). O exemplo `tui_snapshot` mostra os componentes com o tema oficial.
+
 Para usar a fachada sem Ratatui, desative as features padrão e selecione, quando necessário, `layout`, `gui` ou `accessibility`. Consulte [a arquitetura](../architecture/workspace.md) para a disponibilidade de cada módulo.
