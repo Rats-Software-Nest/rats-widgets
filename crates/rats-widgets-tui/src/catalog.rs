@@ -10,8 +10,8 @@ use ratatui::{
 use rats_widgets_core::{
     Widget, WidgetView,
     components::{
-        Autocomplete, Card, Icon, IconButton, Orientation, ScrollArea, ScrollView, SearchInput,
-        Select, SplitPane, SplitView, TextInput, TextView,
+        Autocomplete, Card, Icon, IconButton, Image, Orientation, ScrollArea, ScrollView,
+        SearchInput, Select, SplitPane, SplitView, TextInput, TextView,
     },
     theme::{StyleClass, VisualState, WidgetTheme},
 };
@@ -362,6 +362,46 @@ impl Draw for Icon {
     }
 }
 
+/// Desenha a imagem em células com meios-blocos, compondo a transparência
+/// sobre o fundo do tema. Sem pixels, mostra o texto alternativo centralizado.
+///
+/// No rats-wgpu, use a camada raster do `rats-widgets-gui` para a imagem em
+/// resolução de pixels; este desenho serve de base e de fallback.
+impl Draw for Image {
+    fn draw(&self, area: Rect, buffer: &mut Buffer, theme: &WidgetTheme) {
+        let view = self.render_view();
+        let Some(area) = prepare(&view, area, buffer) else {
+            return;
+        };
+        let state = visual(&view);
+        let content = view.content;
+        let base = style(theme, "image", state);
+        Clear.render(area, buffer);
+        buffer.set_style(area, base);
+        let Some(source) = content.source else {
+            if let Some(alt) = content.alt {
+                let text = style(theme, "image.alt", state);
+                let middle = Rect::new(area.x, area.y + area.height / 2, area.width, 1);
+                ratatui::widgets::Paragraph::new(alt)
+                    .style(text)
+                    .alignment(Alignment::Center)
+                    .render(middle, buffer);
+            }
+            return;
+        };
+        let background = match base.bg {
+            Some(ratatui::style::Color::Rgb(r, g, b)) => [r, g, b],
+            _ => [0; 3],
+        };
+        let (width, height) = source.dimensions();
+        if let Some(raster) =
+            crate::Raster::new(source.rgba(), width as usize, height as usize, background)
+        {
+            raster.with_fit(content.fit).render(area, buffer);
+        }
+    }
+}
+
 /// Área interna do cartão, onde o hospedeiro posiciona os filhos.
 pub fn card_inner(area: Rect) -> Rect {
     Block::bordered().inner(area)
@@ -558,6 +598,33 @@ mod tests {
 
     fn color(theme: &WidgetTheme, token: Token) -> ratatui::style::Color {
         to_tui_color(theme.palette.color(token))
+    }
+
+    #[test]
+    fn image_draws_pixels_or_alt_text() {
+        use rats_widgets_core::components::{ImageData, ImageFit};
+        use std::sync::Arc;
+        let theme = theme();
+        let area = Rect::new(0, 0, 9, 3);
+        let mut buffer = Buffer::empty(area);
+        let mut image = Image::new(id(1), None, Some("figura".into()));
+        image.draw(area, &mut buffer, &theme);
+        assert_eq!(text(&buffer, 1).trim(), "figura");
+        assert_eq!(buffer[(2, 1)].fg, color(&theme, Token::Muted));
+
+        // Pixel totalmente transparente vira o fundo do tema.
+        let data = ImageData::new(1, 1, Arc::from(vec![255, 0, 0, 0])).unwrap();
+        image.set_source(Some(data));
+        image.set_fit(ImageFit::Fill);
+        let mut buffer = Buffer::empty(area);
+        image.draw(area, &mut buffer, &theme);
+        assert_eq!(buffer[(4, 1)].symbol(), "▀");
+        assert_eq!(buffer[(4, 1)].fg, color(&theme, Token::Background));
+
+        image.set_visible(false);
+        let mut hidden = Buffer::empty(area);
+        image.draw(area, &mut hidden, &theme);
+        assert_eq!(hidden, Buffer::empty(area));
     }
 
     fn press(key: Key, modifiers: Modifiers) -> Event<'static> {

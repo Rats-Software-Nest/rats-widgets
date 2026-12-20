@@ -26,4 +26,4 @@ Ao editar texto, encaminhe os eventos normalizados ao método `input` de `TextFi
 
 Para usar o roteador de eventos do núcleo em um terminal, consulte [Backend TUI](../reference/backend-tui.md). O exemplo `tui_snapshot` mostra os componentes com o tema oficial.
 
-Para usar a fachada sem Ratatui, desative as features padrão e selecione, quando necessário, `layout`, `gui` ou `accessibility`. Consulte [a arquitetura](../architecture/workspace.md) para a disponibilidade de cada módulo.
+Para usar a fachada sem Ratatui, desative as features padrão e selecione, quando necessário, `layout`, `gui` ou `accessibility`. A feature `decode` decodifica PNG e JPEG para o componente `Image`, e `raster-layer` gera a camada raster que o rats-wgpu compõe em resolução de pixels. Consulte [a arquitetura](../architecture/workspace.md) para a disponibilidade de cada módulo.

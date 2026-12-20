@@ -11,3 +11,8 @@ publish.workspace = true
 rats-input.workspace = true
 rats-assets.workspace = true
 unicode-segmentation = "1.13"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"], optional = true }
+
+[features]
+# Decodificação de PNG e JPEG em `ImageData::decode`.
+decode = ["dep:image"]

@@ -105,6 +105,32 @@ indicador usam `primary_action` quando ativos, e as trilhas usam `border`.
 informação a `info`, sucesso a `success`, aviso a `warning`, erro a `error` e
 destaque a `brand_accent`.
 
+## Image
+
+`Image` guarda pixels RGBA já decodificados (`ImageData`), o modo de ajuste
+(`ImageFit::Contain` por padrão, `Fill` ou `Cover`) e o texto alternativo, que
+é o nome acessível. Sem texto alternativo a imagem é decorativa. A imagem não
+recebe foco nem emite ações.
+
+- No terminal, `Draw` desenha a imagem em células com meios-blocos (`Raster`),
+  compondo a transparência sobre o fundo da classe `image`. Sem pixels, mostra
+  o texto alternativo centralizado com a classe `image.alt` (`muted`).
+- No rats-wgpu, a feature `raster-layer` acrescenta `tui::layer::image_layer`
+  e `image_layer_scrolled`, que devolvem a `RasterLayer` do rats-runtime para
+  `View::raster_layers`. A imagem aparece em resolução de pixels, com o mesmo
+  ajuste e recorte para conteúdo rolado. Desenhe também o `Draw` na mesma área.
+- A feature `decode` acrescenta `ImageData::decode` para PNG e JPEG, com
+  limites de bytes, lado e total de pixels (`DecodeLimits`). SVG, fórmulas e
+  diagramas são rasterizados pela aplicação, que entrega o RGBA pronto.
+
+```rust
+fn raster_layers(&self) -> Vec<RasterLayer> {
+    rats_widgets::tui::layer::image_layer(&self.figure, self.figure_area)
+        .into_iter()
+        .collect()
+}
+```
+
 ## Exemplo
 
 ```sh
@@ -120,5 +146,5 @@ COLORTERM=truecolor cargo run --example tui_catalog --jobs 5
 - Os componentes TUI antigos (`TextField`, `TextArea`, `Menu`,
   `CommandPalette`) mantêm a API com `&Theme`.
 - O desenho GUI dos componentes depende do backend da Fase 8.
-- `Image` depende da integração de recursos gráficos. O `Raster` TUI continua
-  disponível para imagens em células.
+- `Image` cobre só imagens na Fase 8: formas, texto e hit testing gráficos
+  continuam pendentes.
