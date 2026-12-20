@@ -4,10 +4,9 @@ Toolkit de interfaces do ecossistema rats. A feature padrão `tui` fornece compo
 
 ## Desenvolvimento
 
-Use Rust 1.92 ou posterior. Em um checkout integrado, mantenha `rats-input`, `rats-theme` e `rats-widgets` lado a lado. Para preparar os dois repositórios irmãos em um checkout isolado, execute o script abaixo. O CI obtém as revisões estáveis registradas em `.github/dependencies.lock`.
+Use Rust 1.92 ou posterior. As dependências rats ficam em `[workspace.dependencies]` como dependências Git, fixadas na tag de release ou em um `rev` da `main`; um clone isolado compila sem repositórios irmãos. Para validar contra um checkout local de uma irmã, use um patch temporário sem commitá-lo, por exemplo `--config 'patch."https://github.com/Rats-Software-Nest/rats-theme".rats-theme.path="../rats-theme"'`.
 
 ```sh
-bash .github/scripts/checkout-dependencies.sh
 cargo test --workspace --all-features --locked --jobs 5
 ```
 

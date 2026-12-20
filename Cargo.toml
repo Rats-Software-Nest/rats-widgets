@@ -15,6 +15,14 @@ rust-version = "1.92"
 repository = "https://github.com/Rats-Software-Nest/rats-widgets"
 publish = false
 
+[workspace.dependencies]
+# Mesma referência em todos os consumidores: tag de release ou rev da main.
+rats-input = { git = "https://github.com/Rats-Software-Nest/rats-input", tag = "v0.1.1", version = "0.1.1" }
+rats-theme = { git = "https://github.com/Rats-Software-Nest/rats-theme", rev = "04ceb380c8b002c3250587f7d6be816a91709960", version = "0.1.1" }
+rats-assets = { git = "https://github.com/Rats-Software-Nest/rats-assets", rev = "3cfdbc1e7e6ed65bf96b2079c21bf8d70633d1aa", version = "0.1.0" }
+rats-core = { git = "https://github.com/Rats-Software-Nest/rats-core", rev = "94bf7655a67a9447ab08fd4b23e8ec194d745900", version = "0.1.0" }
+rats-runtime = { git = "https://github.com/Rats-Software-Nest/rats-runtime", rev = "6c6680f693d7eb7d56ae29069b25ca990611812b", version = "0.1.0" }
+
 [package]
 name = "rats-widgets"
 version.workspace = true
@@ -40,8 +48,8 @@ rats-widgets-accessibility = { path = "crates/rats-widgets-accessibility", optio
 
 [dev-dependencies]
 ratatui = { version = "0.30.2", default-features = false, features = ["std"] }
-rats-input = { path = "../rats-input", version = "0.1.0" }
-rats-theme = { path = "../rats-theme", version = "0.1.0" }
+rats-input.workspace = true
+rats-theme.workspace = true
 
 [[example]]
 name = "tui_snapshot"

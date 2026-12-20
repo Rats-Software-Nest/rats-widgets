@@ -14,7 +14,10 @@ build_version() {
     git archive "$revision" | tar -x -C "$checkout"
     (
         cd "$checkout"
-        bash .github/scripts/checkout-dependencies.sh
+        # Revisões antigas ainda dependiam de checkouts irmãos.
+        if [[ -f .github/scripts/checkout-dependencies.sh ]]; then
+            bash .github/scripts/checkout-dependencies.sh
+        fi
         python3 -m venv "$scratch/$version/venv"
         source "$scratch/$version/venv/bin/activate"
         python -m pip install -r docs/requirements.txt

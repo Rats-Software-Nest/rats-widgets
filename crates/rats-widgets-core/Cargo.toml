@@ -8,5 +8,5 @@ repository.workspace = true
 publish.workspace = true
 
 [dependencies]
-rats-input = { path = "../../../rats-input", version = "0.1.0" }
-rats-assets = { path = "../../../rats-assets", version = "0.1.0" }
+rats-input.workspace = true
+rats-assets.workspace = true

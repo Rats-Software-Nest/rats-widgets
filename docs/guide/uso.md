@@ -1,13 +1,12 @@
 # Instalação e uso
 
-Use Rust 1.92 ou posterior. Instale o projeto no diretório de bibliotecas do checkout integrado. Ao usar um clone isolado, rode `bash .github/scripts/checkout-dependencies.sh` na raiz para obter os repositórios irmãos nas revisões estáveis fixadas.
-
-No manifesto de uma aplicação, ajuste os caminhos ao checkout.
+Use Rust 1.92 ou posterior. No manifesto de uma aplicação, use dependências Git fixadas. Para `rats-theme` e `rats-input`, use exatamente a mesma referência que o rats-widgets declara em `[workspace.dependencies]`; com outra referência o Cargo cria uma segunda cópia do crate e `Theme` ou `Event` deixam de ser o mesmo tipo.
 
 ```toml
 [dependencies]
-rats-widgets = { path = "../rats-widgets", version = "0.1.0" }
-rats-theme = { path = "../rats-theme", version = "0.1.0" }
+rats-widgets = { git = "https://github.com/Rats-Software-Nest/rats-widgets", rev = "<commit da main>" }
+rats-theme = { git = "https://github.com/Rats-Software-Nest/rats-theme", rev = "04ceb380c8b002c3250587f7d6be816a91709960" }
+rats-input = { git = "https://github.com/Rats-Software-Nest/rats-input", tag = "v0.1.1" }
 ```
 
 Use o tema selecionado pela aplicação ao desenhar com Ratatui.
