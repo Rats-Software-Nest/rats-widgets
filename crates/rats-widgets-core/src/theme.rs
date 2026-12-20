@@ -496,6 +496,26 @@ impl Default for StyleSheet {
             StateSelector::Selected,
             StyleRule::new().bold(true),
         );
+        let accent = StyleRule::new()
+            .foreground(Token::PrimaryAction)
+            .background(Token::Background);
+        for name in [
+            "checkbox.mark",
+            "switch.mark",
+            "radio.mark",
+            "slider.fill",
+            "progress.fill",
+            "spinner.mark",
+        ] {
+            sheet.set(class(name), StateSelector::Selected, accent);
+        }
+        for name in ["slider.track", "progress.track"] {
+            sheet.set(
+                class(name),
+                StateSelector::Normal,
+                StyleRule::new().foreground(Token::Border),
+            );
+        }
         sheet.set(
             class("panel"),
             StateSelector::Normal,

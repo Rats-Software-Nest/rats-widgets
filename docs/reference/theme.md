@@ -57,7 +57,7 @@ ignora as regras de foco, ponteiro e acionamento.
 | Erro | Texto e borda `error`. |
 | Desabilitado | Texto e borda `muted`. |
 
-As classes `button`, `input`, `menu.item` e `panel` acrescentam regras próprias.
+As classes `button`, `input`, `menu.item` e `panel` acrescentam regras próprias. Os marcadores e preenchimentos dos [componentes básicos](components.md) usam `primary_action` quando selecionados, e as trilhas usam `border`.
 O botão usa `primary_action` em negrito, como o `Button` TUI existente.
 
 ## Personalização

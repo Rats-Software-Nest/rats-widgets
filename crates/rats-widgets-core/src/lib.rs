@@ -8,6 +8,7 @@
 //! O módulo [`theme`] descreve tokens semânticos, estados visuais e regras de
 //! estilo que os backends convertem para o destino de desenho.
 
+pub mod components;
 mod event;
 mod router;
 pub mod theme;

@@ -13,6 +13,7 @@ reference/core
 reference/layout
 reference/theme
 reference/backend-tui
+reference/components
 reference/api
 development/validacao
 development/auditoria

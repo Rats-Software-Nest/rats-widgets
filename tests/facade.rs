@@ -40,3 +40,17 @@ fn tui_theme_adapter_reads_the_rats_theme() {
     assert_eq!(theme.id, "rats-original");
     assert!(theme.palette.missing_tokens().is_empty());
 }
+
+#[cfg(feature = "tui")]
+#[test]
+fn basic_components_draw_through_the_facade() {
+    use rats_widgets::{Draw, core::components::Checkbox};
+
+    let theme = rats_widgets::core::theme::WidgetTheme::default();
+    let area = ratatui::layout::Rect::new(0, 0, 8, 1);
+    let mut buffer = ratatui::buffer::Buffer::empty(area);
+    let mut checkbox = Checkbox::new(rats_widgets::core::WidgetId::new(1).unwrap(), "Ok");
+    checkbox.set_on(true);
+    checkbox.draw(area, &mut buffer, &theme);
+    assert_eq!(buffer[(1, 0)].symbol(), "x");
+}
