@@ -54,3 +54,23 @@ fn basic_components_draw_through_the_facade() {
     checkbox.draw(area, &mut buffer, &theme);
     assert_eq!(buffer[(1, 0)].symbol(), "x");
 }
+
+#[cfg(feature = "tui")]
+#[test]
+fn catalog_components_draw_through_the_facade() {
+    use rats_widgets::{Draw, catalog::split_areas, core::Widget, core::components::*};
+
+    let theme = rats_widgets::core::theme::WidgetTheme::default();
+    let area = ratatui::layout::Rect::new(0, 0, 12, 1);
+    let mut buffer = ratatui::buffer::Buffer::empty(area);
+    let mut input = TextInput::new(rats_widgets::core::WidgetId::new(1).unwrap(), "");
+    input.set_text("ok");
+    input.draw(area, &mut buffer, &theme);
+    assert_eq!(buffer[(2, 0)].symbol(), "o");
+    let split = SplitPane::new(
+        rats_widgets::core::WidgetId::new(2).unwrap(),
+        "Divisão",
+        Orientation::Vertical,
+    );
+    assert_eq!(split_areas(area, &split.view()).1.height, 1);
+}

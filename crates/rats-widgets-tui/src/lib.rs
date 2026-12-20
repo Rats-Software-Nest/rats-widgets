@@ -1,6 +1,7 @@
 //! Componentes e auxiliares para renderização em células Ratatui.
 
 mod button;
+pub mod catalog;
 pub mod color;
 pub mod components;
 mod dialog;

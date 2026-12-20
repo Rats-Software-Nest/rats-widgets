@@ -10,3 +10,4 @@ publish.workspace = true
 [dependencies]
 rats-input.workspace = true
 rats-assets.workspace = true
+unicode-segmentation = "1.13"
