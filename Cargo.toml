@@ -58,3 +58,7 @@ required-features = ["tui"]
 [[example]]
 name = "tui_components"
 required-features = ["tui"]
+
+[[example]]
+name = "tui_catalog"
+required-features = ["tui"]

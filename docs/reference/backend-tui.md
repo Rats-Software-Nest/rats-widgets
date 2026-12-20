@@ -78,8 +78,9 @@ cor do terminal e imprime o quadro com `write_ansi`, sem modo interativo.
 ## Limitações
 
 - Os componentes existentes continuam recebendo `&rats_theme::Theme` e eventos
-  `rats_input::Event` diretamente. A adoção de `WidgetTheme` e do roteador por
-  esses componentes acontece quando forem reimplementados no catálogo da Fase 7.
+  `rats_input::Event` diretamente. Os equivalentes sobre o núcleo, como
+  `TextInput` e `Select`, usam `WidgetTheme` e o roteador e são desenhados pelo
+  módulo `catalog`.
 - A integração com o backend do rats-terminal depende dos contratos do núcleo
   de terminal, previstos nos marcos do rats-terminal.
 - O backend não abre o terminal nem lê eventos. Essas tarefas ficam com o
