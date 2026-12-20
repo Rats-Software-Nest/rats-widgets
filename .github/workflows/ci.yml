@@ -24,7 +24,6 @@ jobs:
         with:
           path: rats-widgets
           persist-credentials: false
-      - run: bash .github/scripts/checkout-dependencies.sh
       - run: rustup toolchain install stable --profile minimal --component rustfmt --component clippy
       - run: rustup override set stable
       - run: cargo fmt --all -- --check

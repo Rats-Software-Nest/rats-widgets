@@ -9,8 +9,8 @@ publish.workspace = true
 
 [dependencies]
 ratatui = { version = "0.30.2", default-features = false, features = ["std"] }
-rats-theme = { path = "../../../rats-theme", version = "0.1.0" }
-rats-input = { path = "../../../rats-input", version = "0.1.0" }
+rats-theme.workspace = true
+rats-input.workspace = true
 rats-widgets-core = { path = "../rats-widgets-core" }
 rats-widgets-layout = { path = "../rats-widgets-layout" }
 pulldown-cmark = { version = "0.13", default-features = false }
@@ -19,5 +19,5 @@ unicode-segmentation = "1.13"
 unicode-width = "0.2"
 
 [dev-dependencies]
-rats-core = { path = "../../../rats-core", version = "0.1.0" }
-rats-runtime = { path = "../../../rats-runtime", version = "0.1.0" }
+rats-core.workspace = true
+rats-runtime.workspace = true
