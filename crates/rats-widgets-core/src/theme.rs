@@ -522,6 +522,11 @@ impl Default for StyleSheet {
             );
         }
         sheet.set(
+            class("image.alt"),
+            StateSelector::Normal,
+            StyleRule::new().foreground(Token::Muted),
+        );
+        sheet.set(
             class("input.placeholder"),
             StateSelector::Normal,
             StyleRule::new().foreground(Token::Muted),

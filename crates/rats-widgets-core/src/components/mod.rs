@@ -8,6 +8,7 @@ mod choice;
 mod containers;
 mod controls;
 mod display;
+mod image;
 mod interaction;
 mod number;
 mod text;
@@ -25,6 +26,9 @@ pub use display::{
     Badge, BadgeView, Label, Panel, PanelView, ProgressBar, ProgressView, Spinner, SpinnerView,
     Tone,
 };
+#[cfg(feature = "decode")]
+pub use image::{DecodeError, DecodeLimits};
+pub use image::{Image, ImageData, ImageFit, ImageView};
 pub use interaction::{Gesture, Interaction};
 pub use number::{NumberAction, NumberInput, NumberView};
 pub use text::{

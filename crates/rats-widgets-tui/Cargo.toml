@@ -17,6 +17,11 @@ pulldown-cmark = { version = "0.13", default-features = false }
 syntect = { version = "5.3", default-features = false, features = ["default-syntaxes", "regex-fancy"] }
 unicode-segmentation = "1.13"
 unicode-width = "0.2"
+rats-runtime = { workspace = true, optional = true }
+
+[features]
+# Camadas raster do componente Image para o rats-wgpu.
+raster-layer = ["dep:rats-runtime"]
 
 [dev-dependencies]
 rats-core.workspace = true
