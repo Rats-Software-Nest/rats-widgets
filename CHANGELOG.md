@@ -1,5 +1,19 @@
 # Histórico
 
+## Em desenvolvimento
+
+- Fases 0 e 1 estabeleceram o workspace, a fachada com features e os cinco crates especializados.
+- O backend TUI mantém o `Button` e seu import pela fachada. Inclui confirmação, menu, raster em células, Markdown, detecção de mídia e realce de sintaxe.
+- A Fase 2 adiciona contratos independentes de backend em `rats_widgets::core` para componentes, entrada, estado, ações, ciclo de vida e renderização.
+- A Fase 3 adiciona propagação de eventos, foco, navegação com Tab e Shift+Tab, ações tipadas e captura do ponteiro ao núcleo.
+- A Fase 4 disponibiliza `rats_widgets::layout` com dimensionamento por restrições, linhas, colunas, grades, rolagem, recorte e conversão para células.
+- A Fase 5 adiciona `rats_widgets::core::theme` com tokens semânticos, estados visuais, regras de estilo personalizáveis, fallbacks de cores e tipografia do rats-assets. `rats_widgets::tui::theme` converte o `rats_theme::Theme` e as seis famílias adicionais para esses estilos.
+- A Fase 6 integra o backend TUI ao núcleo: `CellInput` traduz a entrada do rats-input, `HitRegions` fornece teste de acerto e coordenadas locais, `TextRenderer` implementa o `Renderer` do núcleo com temas, `ColorDepth` adapta cores para terminais de 256 e 16 cores e `write_ansi` imprime quadros. O exemplo `tui_snapshot` e um teste com o rats-runtime cobrem o fluxo completo. As dependências passam a usar o rats-input `v0.1.1` e o rats-theme `0.1.1` com o rats Original v1.
+- A Fase 7 adiciona os componentes básicos em `rats_widgets::core::components`: Checkbox, Switch, RadioGroup, Slider, NumberInput, Label, Badge, ProgressBar, Spinner e Panel, com a interação comum de foco, teclado, clique e desabilitação. O backend TUI desenha cada um pelo trait `Draw` com os estilos do tema. O exemplo `tui_components` mostra o conjunto.
+- As dependências rats deixam de usar `path = "../…"` e passam a ser dependências Git fixadas em `[workspace.dependencies]`, para o rats-widgets resolver como dependência Git de aplicações. O script `checkout-dependencies.sh` e `.github/dependencies.lock` saem do CI.
+- O CI valida a base estável das dependências, a MSRV e as combinações de features. A documentação usa Sphinx, MyST e Rustdoc.
+- `TextField`, `TextArea` e `CommandPalette` estão disponíveis pela fachada TUI e recebem texto confirmado e colagem da versão estável `v0.1.0` do rats-input.
+
 ## 0.1.0
 
 Botão visual reutilizando `Paragraph` do Ratatui e cores semânticas de `rats-theme`. A aplicação controla o foco e a ação.

@@ -1,0 +1,56 @@
+#[cfg(feature = "tui")]
+use rats_widgets::{Button, tui};
+
+#[cfg(feature = "tui")]
+#[test]
+fn existing_button_import_is_the_backend_type() {
+    fn assert_same_type(button: Button<'_>) -> tui::Button<'_> {
+        button
+    }
+
+    let _: for<'a> fn(Button<'a>) -> tui::Button<'a> = assert_same_type;
+}
+
+#[test]
+fn core_contracts_are_available_through_the_facade() {
+    let id: rats_widgets_core::WidgetId = rats_widgets::core::WidgetId::new(7).unwrap();
+    assert_eq!(id.get(), 7);
+}
+
+#[cfg(feature = "layout")]
+#[test]
+fn layout_is_available_through_the_facade() {
+    let bounds = rats_widgets::layout::Rect::new(0.0, 0.0, 12.0, 4.0).unwrap();
+    assert_eq!(bounds.size().width(), 12.0);
+}
+
+#[test]
+fn theme_contracts_are_available_without_a_backend() {
+    use rats_widgets::core::theme::{Token, VisualState, WidgetTheme};
+
+    let theme = WidgetTheme::default();
+    let style = theme.resolve_named("button", VisualState::default());
+    assert_eq!(style.foreground, theme.palette.color(Token::PrimaryAction));
+}
+
+#[cfg(feature = "tui")]
+#[test]
+fn tui_theme_adapter_reads_the_rats_theme() {
+    let theme = rats_widgets::tui::theme::family("rats-original").unwrap();
+    assert_eq!(theme.id, "rats-original");
+    assert!(theme.palette.missing_tokens().is_empty());
+}
+
+#[cfg(feature = "tui")]
+#[test]
+fn basic_components_draw_through_the_facade() {
+    use rats_widgets::{Draw, core::components::Checkbox};
+
+    let theme = rats_widgets::core::theme::WidgetTheme::default();
+    let area = ratatui::layout::Rect::new(0, 0, 8, 1);
+    let mut buffer = ratatui::buffer::Buffer::empty(area);
+    let mut checkbox = Checkbox::new(rats_widgets::core::WidgetId::new(1).unwrap(), "Ok");
+    checkbox.set_on(true);
+    checkbox.draw(area, &mut buffer, &theme);
+    assert_eq!(buffer[(1, 0)].symbol(), "x");
+}

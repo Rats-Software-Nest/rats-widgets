@@ -1,0 +1,12 @@
+[package]
+name = "rats-widgets-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Fundação para estado, comportamento e eventos de widgets independentes de backend."
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+rats-input.workspace = true
+rats-assets.workspace = true

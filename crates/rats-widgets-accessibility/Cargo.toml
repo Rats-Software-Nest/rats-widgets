@@ -1,0 +1,8 @@
+[package]
+name = "rats-widgets-accessibility"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Fundação para semântica, foco e integração com tecnologias assistivas."
+repository.workspace = true
+publish.workspace = true

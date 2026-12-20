@@ -1,0 +1,23 @@
+[package]
+name = "rats-widgets-tui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Componentes para aplicações e backends Ratatui."
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+ratatui = { version = "0.30.2", default-features = false, features = ["std"] }
+rats-theme.workspace = true
+rats-input.workspace = true
+rats-widgets-core = { path = "../rats-widgets-core" }
+rats-widgets-layout = { path = "../rats-widgets-layout" }
+pulldown-cmark = { version = "0.13", default-features = false }
+syntect = { version = "5.3", default-features = false, features = ["default-syntaxes", "regex-fancy"] }
+unicode-segmentation = "1.13"
+unicode-width = "0.2"
+
+[dev-dependencies]
+rats-core.workspace = true
+rats-runtime.workspace = true
