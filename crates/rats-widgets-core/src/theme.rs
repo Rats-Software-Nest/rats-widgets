@@ -509,13 +509,35 @@ impl Default for StyleSheet {
         ] {
             sheet.set(class(name), StateSelector::Selected, accent);
         }
-        for name in ["slider.track", "progress.track"] {
+        for name in [
+            "slider.track",
+            "progress.track",
+            "scroll.track",
+            "split.divider",
+        ] {
             sheet.set(
                 class(name),
                 StateSelector::Normal,
                 StyleRule::new().foreground(Token::Border),
             );
         }
+        sheet.set(
+            class("image.alt"),
+            StateSelector::Normal,
+            StyleRule::new().foreground(Token::Muted),
+        );
+        sheet.set(
+            class("input.placeholder"),
+            StateSelector::Normal,
+            StyleRule::new().foreground(Token::Muted),
+        );
+        sheet.set(
+            class("card"),
+            StateSelector::Normal,
+            StyleRule::new()
+                .background(Token::Surface)
+                .border(Token::Border),
+        );
         sheet.set(
             class("panel"),
             StateSelector::Normal,

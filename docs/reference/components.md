@@ -19,8 +19,38 @@ cada componente com o trait `rats_widgets::Draw` e os estilos do
 | `ProgressBar` | Apresentação | Progresso determinado (0 a 1) ou indeterminado. | Nenhuma |
 | `Spinner` | Apresentação | Avança um quadro a cada `tick` chamado pelo hospedeiro. | Nenhuma |
 | `Panel` | Containers | Borda e título. O hospedeiro posiciona os filhos na área interna. | Nenhuma |
+| `TextInput` | Entrada | Edição por grafemas. Shift seleciona, Ctrl move e apaga palavras, Ctrl+A seleciona tudo. Colagens trocam quebras de linha por espaços. Enter confirma. Pode mascarar o texto. | `TextAction::Changed` e `Submitted` |
+| `SearchInput` | Entrada | Campo de texto com lupa. Escape limpa o texto antes de liberar a tecla. | `TextAction` |
+| `Autocomplete` | Entrada | Sugestões fornecidas pela aplicação após cada `Changed`. Setas destacam, Enter ou clique aceitam, Escape fecha. | `AutocompleteAction::Changed`, `Submitted` e `Accepted(usize)` |
+| `Select` | Controles | Fechado, setas trocam a opção e Enter, Espaço ou clique abrem a lista. Aberto, setas destacam, Enter escolhe e Escape fecha. | `SelectAction::Selected(usize)` |
+| `IconButton` | Controles | Botão com ícone e nome acessível. Enter, Espaço ou clique ativam. | `ButtonAction::Activated` |
+| `Icon` | Apresentação | Glifo com nome acessível opcional. Sem nome, é decorativo. | Nenhuma |
+| `Card` | Containers | Superfície com borda arredondada, título e rodapé. | Nenhuma |
+| `ScrollArea` | Containers | Setas, PageUp/PageDown, Home/End e roda do mouse rolam dentro do conteúdo. `scroll_into_view` mostra uma faixa. | `ScrollAction::Scrolled { x, y }` |
+| `SplitPane` | Containers | Setas na direção da divisão e arraste do divisor ajustam a fração, entre limites. | `SplitAction::Resized(f64)` |
 
 O `Button` TUI existente continua disponível na fachada.
+
+## Campos de texto
+
+`TextEdit` guarda o texto, o cursor e a seleção em índices de byte sempre
+alinhados a grafemas. Inserções descartam caracteres de controle e trocam
+quebras de linha e tabulações por espaços. Durante uma composição IME, o
+texto composto aparece no cursor, as teclas ficam com o backend e só o
+`Event::Text` final altera o valor. A máscara afeta só a apresentação: o
+valor continua disponível em `text()`.
+
+## Listas e containers
+
+`Select` e `Autocomplete` informam na visão se a lista está aberta. A linha 0
+é o campo e as opções ocupam as linhas seguintes, com a altura definida por
+`set_row_height`. O hospedeiro reserva essa área como sobreposição e chama
+`Select::close` quando detecta um clique fora.
+
+`ScrollArea` não desenha o conteúdo. O hospedeiro informa os tamanhos com
+`set_content_size` e `set_viewport_size` e desenha o conteúdo deslocado por
+`offset()`. `SplitPane` só controla a fração e o divisor; os painéis são
+desenhados pelo hospedeiro.
 
 ## Interação comum
 
@@ -54,10 +84,20 @@ contado a partir do mínimo.
 | `ProgressBar` | Barra preenchida e porcentagem. O estado indeterminado usa hachura e reticências. |
 | `Spinner` | Quadro Braille animado e rótulo. |
 | `Panel` | Borda com título. `components::panel_inner` devolve a área interna. |
+| `TextInput` | Rótulo e texto entre colchetes, com cursor, seleção, composição sublinhada e máscara `•`. O texto longo rola para manter o cursor visível. |
+| `SearchInput` | Campo com a lupa `⌕`. |
+| `Autocomplete` | Campo na primeira linha e sugestões nas seguintes, com a destacada no estilo de seleção. |
+| `Select` | Opção escolhida com `▾`, ou `▴` e a lista com `✓` na escolhida quando aberto. |
+| `IconButton` | Glifo e, opcionalmente, rótulo no estilo de botão. |
+| `Icon` | Glifo. |
+| `Card` | Borda arredondada sobre `surface`, título em negrito e rodapé à direita. `catalog::card_inner` devolve a área interna. |
+| `ScrollArea` | Barras com polegar proporcional. `catalog::scroll_viewport` devolve a área do conteúdo. |
+| `SplitPane` | Divisor de uma célula. `catalog::split_areas` devolve os painéis e o divisor. |
 
 O desenho limpa as células da área antes de escrever. Componentes invisíveis e
 áreas fora do buffer não são desenhados. As classes de estilo seguem o nome do
-componente, como `checkbox`, `radio.item` e `progress.fill`, e podem ser
+componente, como `checkbox`, `radio.item`, `progress.fill`, `input.placeholder`,
+`card`, `scroll.thumb` e `split.divider`, e podem ser
 personalizadas pelo `StyleSheet`. Os marcadores, o preenchimento e o quadro do
 indicador usam `primary_action` quando ativos, e as trilhas usam `border`.
 
@@ -65,18 +105,46 @@ indicador usam `primary_action` quando ativos, e as trilhas usam `border`.
 informação a `info`, sucesso a `success`, aviso a `warning`, erro a `error` e
 destaque a `brand_accent`.
 
+## Image
+
+`Image` guarda pixels RGBA já decodificados (`ImageData`), o modo de ajuste
+(`ImageFit::Contain` por padrão, `Fill` ou `Cover`) e o texto alternativo, que
+é o nome acessível. Sem texto alternativo a imagem é decorativa. A imagem não
+recebe foco nem emite ações.
+
+- No terminal, `Draw` desenha a imagem em células com meios-blocos (`Raster`),
+  compondo a transparência sobre o fundo da classe `image`. Sem pixels, mostra
+  o texto alternativo centralizado com a classe `image.alt` (`muted`).
+- No rats-wgpu, a feature `raster-layer` acrescenta `tui::layer::image_layer`
+  e `image_layer_scrolled`, que devolvem a `RasterLayer` do rats-runtime para
+  `View::raster_layers`. A imagem aparece em resolução de pixels, com o mesmo
+  ajuste e recorte para conteúdo rolado. Desenhe também o `Draw` na mesma área.
+- A feature `decode` acrescenta `ImageData::decode` para PNG e JPEG, com
+  limites de bytes, lado e total de pixels (`DecodeLimits`). SVG, fórmulas e
+  diagramas são rasterizados pela aplicação, que entrega o RGBA pronto.
+
+```rust
+fn raster_layers(&self) -> Vec<RasterLayer> {
+    rats_widgets::tui::layer::image_layer(&self.figure, self.figure_area)
+        .into_iter()
+        .collect()
+}
+```
+
 ## Exemplo
 
 ```sh
 COLORTERM=truecolor cargo run --example tui_components --jobs 5
+COLORTERM=truecolor cargo run --example tui_catalog --jobs 5
 ```
 
 ## Limitações e próximas etapas
 
-- Os demais componentes do catálogo (IconButton, TextInput sobre o núcleo,
-  SearchInput, Select, Autocomplete, Icon, Image, Card, SplitPane, ScrollArea,
-  Grid e Stack como componentes) seguem nas fases 7 e 9. Grid e Stack já
-  existem como layouts no crate de layout.
+- Grid e Stack são servidos pelos layouts do crate de layout.
+- Os componentes de dados e sobreposições (listas, tabelas, árvores, menus,
+  diálogos) seguem na Fase 9.
+- Os componentes TUI antigos (`TextField`, `TextArea`, `Menu`,
+  `CommandPalette`) mantêm a API com `&Theme`.
 - O desenho GUI dos componentes depende do backend da Fase 8.
-- `Image` depende da integração de recursos gráficos. O `Raster` TUI continua
-  disponível para imagens em células.
+- `Image` cobre só imagens na Fase 8: formas, texto e hit testing gráficos
+  continuam pendentes.

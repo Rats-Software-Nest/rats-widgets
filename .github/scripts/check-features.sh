@@ -4,7 +4,7 @@ set -euo pipefail
 check=(cargo check --locked --jobs 5 -p rats-widgets --all-targets)
 "${check[@]}"
 "${check[@]}" --no-default-features
-for features in tui gui layout accessibility gui,layout,accessibility; do
+for features in tui gui layout accessibility decode raster-layer gui,layout,accessibility; do
     "${check[@]}" --no-default-features --features "$features"
 done
 

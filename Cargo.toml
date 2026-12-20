@@ -21,7 +21,7 @@ rats-input = { git = "https://github.com/Rats-Software-Nest/rats-input", tag = "
 rats-theme = { git = "https://github.com/Rats-Software-Nest/rats-theme", rev = "04ceb380c8b002c3250587f7d6be816a91709960", version = "0.1.1" }
 rats-assets = { git = "https://github.com/Rats-Software-Nest/rats-assets", rev = "3cfdbc1e7e6ed65bf96b2079c21bf8d70633d1aa", version = "0.1.0" }
 rats-core = { git = "https://github.com/Rats-Software-Nest/rats-core", rev = "94bf7655a67a9447ab08fd4b23e8ec194d745900", version = "0.1.0" }
-rats-runtime = { git = "https://github.com/Rats-Software-Nest/rats-runtime", rev = "6c6680f693d7eb7d56ae29069b25ca990611812b", version = "0.1.0" }
+rats-runtime = { git = "https://github.com/Rats-Software-Nest/rats-runtime", rev = "d91f062dec9b3e757de1da8f6969030fb4f3455b", version = "0.1.0" }
 
 [package]
 name = "rats-widgets"
@@ -38,6 +38,10 @@ tui = ["dep:rats-widgets-tui"]
 layout = ["dep:rats-widgets-layout"]
 gui = ["dep:rats-widgets-gui"]
 accessibility = ["dep:rats-widgets-accessibility"]
+# PNG e JPEG em `ImageData::decode`.
+decode = ["rats-widgets-core/decode"]
+# Image como camada raster do rats-runtime, composta pelo rats-wgpu.
+raster-layer = ["tui", "rats-widgets-tui/raster-layer"]
 
 [dependencies]
 rats-widgets-core = { path = "crates/rats-widgets-core" }
@@ -57,4 +61,8 @@ required-features = ["tui"]
 
 [[example]]
 name = "tui_components"
+required-features = ["tui"]
+
+[[example]]
+name = "tui_catalog"
 required-features = ["tui"]
