@@ -92,3 +92,64 @@ fn data_components_draw_through_the_facade() {
     assert_eq!(buffer[(2, 1)].symbol(), "b");
     assert_eq!(fit("abcdef", 4), "abc…");
 }
+
+#[cfg(feature = "tui")]
+#[test]
+fn navigation_components_draw_through_the_facade() {
+    use rats_widgets::{Draw, core::Widget, core::components::Tabs, navigation::tab_widths};
+
+    let theme = rats_widgets::core::theme::WidgetTheme::default();
+    let area = ratatui::layout::Rect::new(0, 0, 12, 1);
+    let mut buffer = ratatui::buffer::Buffer::empty(area);
+    let tabs = Tabs::new(
+        rats_widgets::core::WidgetId::new(1).unwrap(),
+        "Abas",
+        vec!["a".into(), "b".into()],
+    );
+    tabs.draw(area, &mut buffer, &theme);
+    assert_eq!(buffer[(1, 0)].symbol(), "a");
+    assert_eq!(tab_widths(&tabs.view()).0, vec![3.0, 3.0]);
+}
+
+#[cfg(feature = "tui")]
+#[test]
+fn overlays_draw_through_the_facade() {
+    use rats_widgets::{
+        Draw,
+        core::Widget,
+        core::components::Dialog,
+        overlays::{centered, dialog_size},
+    };
+
+    let theme = rats_widgets::core::theme::WidgetTheme::default();
+    let bounds = ratatui::layout::Rect::new(0, 0, 30, 8);
+    let mut buffer = ratatui::buffer::Buffer::empty(bounds);
+    let mut dialog = Dialog::new(
+        rats_widgets::core::WidgetId::new(1).unwrap(),
+        "Ok?",
+        "Continuar",
+        vec!["Sim".into()],
+    );
+    dialog.open();
+    let (width, height) = dialog_size(&dialog.view(), 30);
+    let area = centered(bounds, width, height);
+    dialog.draw(area, &mut buffer, &theme);
+    assert_eq!(buffer[(area.x, area.y)].symbol(), "╭");
+}
+
+#[cfg(feature = "tui")]
+#[test]
+fn specialized_components_draw_through_the_facade() {
+    use rats_widgets::{
+        Draw,
+        core::components::{OutputBuffer, Tone},
+    };
+
+    let theme = rats_widgets::core::theme::WidgetTheme::default();
+    let area = ratatui::layout::Rect::new(0, 0, 10, 1);
+    let mut buffer = ratatui::buffer::Buffer::empty(area);
+    let mut output = OutputBuffer::new(rats_widgets::core::WidgetId::new(1).unwrap(), "Saída");
+    output.append("ok\n", Tone::Success);
+    output.draw(area, &mut buffer, &theme);
+    assert_eq!(buffer[(0, 0)].symbol(), "o");
+}

@@ -70,3 +70,15 @@ required-features = ["tui"]
 [[example]]
 name = "tui_data"
 required-features = ["tui"]
+
+[[example]]
+name = "tui_navigation"
+required-features = ["tui"]
+
+[[example]]
+name = "tui_overlays"
+required-features = ["tui"]
+
+[[example]]
+name = "tui_specialized"
+required-features = ["tui"]

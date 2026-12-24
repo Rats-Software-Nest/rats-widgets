@@ -33,6 +33,22 @@ cada componente com o trait `rats_widgets::Draw` e os estilos do
 | `Table` | Dados | Cabeçalho e linhas com a navegação da lista. Um clique no cabeçalho pede a ordenação da coluna. | `TableAction::Row` e `SortRequested(Sort)` |
 | `DataGrid` | Dados | Tabela com cursor de coluna. Enter ou F2 editam a célula, Enter confirma e Escape descarta. | `GridAction::ColumnMoved`, `CellActivated` e `CellEdited` |
 | `Tree` | Dados | Direita expande ou desce ao filho, Esquerda recolhe ou sobe ao pai, Espaço seleciona, Enter ativa. Nós `lazy` aparecem expansíveis para carga sob demanda. | `TreeAction` com o caminho do nó |
+| `Tabs` | Navegação | Esquerda e Direita trocam a aba de forma circular, Home/End vão às pontas. Abas fecháveis pedem o fechamento por Delete ou clique no `×`. | `TabsAction::Selected` e `CloseRequested` |
+| `Menu` | Navegação | Cima e Baixo pulam separadores e itens desabilitados. Direita abre submenu, Esquerda fecha, Enter ou Espaço ativam, Escape fecha ou dispensa. Uma letra leva ao próximo item. | `MenuAction::Activated(caminho)` e `Dismissed` |
+| `ContextMenu` | Navegação | Menu aberto em uma âncora com `open_at`; fecha ao ativar, ao ser dispensado ou ao perder o foco. | `MenuAction` |
+| `Breadcrumb` | Navegação | Esquerda e Direita movem o foco entre segmentos, Enter ou clique navegam. | `BreadcrumbAction::Navigate(usize)` |
+| `Sidebar` | Navegação | Navegação de lista; Enter, Espaço ou clique escolhem a seção ativa. Modo compacto só com ícones. | `SidebarAction::Selected(usize)` |
+| `Toolbar` | Navegação | Uma parada de Tab. Esquerda e Direita movem o foco entre itens habilitados, Enter, Espaço ou clique ativam ou alternam. | `ToolbarAction::Activated` e `Toggled` |
+| `Dialog` | Sobreposições | Esquerda e Direita movem entre botões, Enter ou Espaço escolhem, Escape escolhe o botão de cancelar ou dispensa. Fecha após a ação. | `DialogAction::Chosen(usize)` e `Dismissed` |
+| `Modal` | Sobreposições | Container com conteúdo do hospedeiro. Escape vindo dos filhos pede o fechamento quando dispensável. | `OverlayAction::CloseRequested` |
+| `Popover` | Sobreposições | Painel ancorado aberto com `open_at`; Escape fecha. | `OverlayAction::CloseRequested` |
+| `Tooltip` | Sobreposições | Aparece após o atraso com `hover` e `advance`; some com `leave` ou qualquer tecla. Não recebe foco. | Nenhuma |
+| `Dropdown` | Sobreposições | Botão que abre um menu abaixo; Enter, Espaço, Baixo ou clique abrem, e ativar ou dispensar fecha. | `MenuAction` |
+| `Notifications` | Sobreposições | Pilha com limite e expiração por `advance`. Com foco, Cima e Baixo percorrem e Escape ou Delete dispensam. | `NotificationAction::Dismissed(id)` |
+| `CommandInput` | Especializados | Edição de texto com prompt. Cima e Baixo percorrem o histórico, Direita ou End no fim aceitam a sugestão, Enter emite e guarda, Escape limpa. | `CommandAction::Changed` e `Submitted(String)` |
+| `ResultList` | Especializados | Navegação de lista sem seleção; Enter ou clique ativam. Trechos casados ficam em destaque. | `ResultAction::CursorMoved` e `Activated` |
+| `Inspector` | Especializados | Propriedades nome e valor com seções. Enter ou F2 editam valores editáveis, Enter confirma e Escape descarta. | `InspectorAction::CursorMoved`, `Edited` e `Activated` |
+| `OutputBuffer` | Especializados | Saída por acréscimo com tons e limite de linhas. Rolar para cima pausa o acompanhamento do fim; End o retoma. | `OutputAction::FollowChanged(bool)` |
 
 O `Button` TUI existente continua disponível na fachada.
 
@@ -70,6 +86,24 @@ janela precisa ser desenhada, o que permite listas de milhões de linhas.
 A tabela não reordena as linhas: a aplicação recebe `SortRequested`, ordena e
 chama `set_rows`. Na árvore, a aplicação preenche os filhos de um nó `lazy` ao
 receber `Expanded`, por `node_mut`, e chama `refresh`.
+
+## Navegação
+
+O núcleo não mede texto. Abas, trilha e barra de ferramentas mapeiam o clique
+pelas larguras que o hospedeiro informa em `set_item_widths`; no TUI, elas vêm
+de `navigation::tab_widths`, `breadcrumb_widths` e `toolbar_widths`. Os atalhos
+exibidos no menu são só texto: a aplicação os registra no seu mapa de teclas.
+O menu de contexto é desenhado como sobreposição; o hospedeiro entrega o foco a
+ele ao abrir e o devolve quando ele fecha.
+
+## Sobreposições
+
+O hospedeiro desenha as sobreposições por último. Para modais, ele registra a
+camada em `ModalStack` com o foco atual, monta `focus_order` e `hit_test` só
+com os widgets que `allows` aceita e, ao fechar, devolve o foco a `restore` com
+`EventRouter::focus`. Dica e notificações não leem o relógio: o hospedeiro
+chama `advance` com o tempo passado, por exemplo a cada tique do laço de
+eventos.
 
 ## Interação comum
 
@@ -115,6 +149,20 @@ contado a partir do mínimo.
 | `List` e `VirtualList` | Uma linha por item, com `›` no cursor focado, fundo de seleção e barra de rolagem quando as linhas não cabem. `data::draw_virtual` recebe o texto de cada linha visível. |
 | `Table` e `DataGrid` | Cabeçalho em negrito com `▲` ou `▼` na coluna ordenada, colunas de `layout_columns` com uma célula de espaço e textos cortados com `…`. A célula do cursor da grade usa a classe `grid.cell`. |
 | `Tree` | Recuo de duas células por nível e `▸` ou `▾` nos nós expansíveis. |
+| `Tabs` | Títulos entre espaços separados por `│`, com `×` nas fecháveis e a ativa no estilo de seleção. |
+| `Menu` e `ContextMenu` | Uma linha por item sobre `surface`, com `✓` nos marcados, atalho à direita, `▸` nos submenus e separadores de linha. Submenus abrem à direita do item, ajustados aos limites por `navigation::place`. `navigation::menu_size` calcula o tamanho de um nível. |
+| `Breadcrumb` | Segmentos separados por ` › `, com o atual em negrito. |
+| `Sidebar` | Ícone, rótulo e selo; no modo compacto, só o ícone centralizado. |
+| `Toolbar` | Ícones, com rótulos opcionais, separadores `│` e alternáveis ligados no estilo de seleção. |
+| `Dialog` | Moldura arredondada com título, mensagem com quebra de linha e botões `[ rótulo ]` à direita; a borda usa a cor do tom. `overlays::dialog_size`, `centered` e `dialog_button_row` calculam o lugar e o clique. |
+| `Modal` e `Popover` | Moldura arredondada sobre `surface`; o conteúdo vai em `overlays::overlay_inner`. O popover fica junto à âncora, no lado preferido ou no oposto. `overlays::dim` escurece o fundo. |
+| `Tooltip` | Uma linha sobre `surface` abaixo da âncora, ou acima quando falta espaço. |
+| `Dropdown` | Botão com `▾` ou `▴` e o menu logo abaixo. |
+| `Notifications` | Caixas de três linhas no canto superior direito, com a borda na cor do tom. |
+| `CommandInput` | Prompt em `primary_action`, texto com cursor e o restante da sugestão apagado. |
+| `ResultList` | Marcador do cursor, título com trechos em `primary_action` e negrito, detalhe apagado e dica à direita. Sem resultados, mostra o texto vazio. |
+| `Inspector` | Seções em negrito e duas colunas; `specialized::inspector_name_width` calcula a coluna de nomes. |
+| `OutputBuffer` | Linhas na cor do tom e `↓` no canto quando o acompanhamento está pausado. |
 
 O desenho limpa as células da área antes de escrever. Componentes invisíveis e
 áreas fora do buffer não são desenhados. As classes de estilo seguem o nome do
@@ -159,13 +207,15 @@ fn raster_layers(&self) -> Vec<RasterLayer> {
 COLORTERM=truecolor cargo run --example tui_components --jobs 5
 COLORTERM=truecolor cargo run --example tui_catalog --jobs 5
 COLORTERM=truecolor cargo run --example tui_data --jobs 5
+COLORTERM=truecolor cargo run --example tui_navigation --jobs 5
+COLORTERM=truecolor cargo run --example tui_overlays --jobs 5
+COLORTERM=truecolor cargo run --example tui_specialized --jobs 5
 ```
 
 ## Limitações e próximas etapas
 
 - Grid e Stack são servidos pelos layouts do crate de layout.
-- Navegação, sobreposições e componentes especializados seguem nas próximas
-  partes da Fase 9.
+- O TerminalView depende do motor do rats-terminal e fica para a Fase 10.
 - Os componentes TUI antigos (`TextField`, `TextArea`, `Menu`,
   `CommandPalette`) mantêm a API com `&Theme`.
 - O desenho GUI dos componentes depende do backend da Fase 8.

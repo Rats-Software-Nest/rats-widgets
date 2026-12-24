@@ -527,6 +527,64 @@ impl Default for StyleSheet {
             StyleRule::new().foreground(Token::Muted),
         );
         sheet.set(
+            class("breadcrumb.current"),
+            StateSelector::Normal,
+            StyleRule::new().bold(true),
+        );
+        for name in [
+            "tabs.divider",
+            "toolbar.separator",
+            "breadcrumb.separator",
+            "menu.separator",
+        ] {
+            sheet.set(
+                class(name),
+                StateSelector::Normal,
+                StyleRule::new().foreground(Token::Border),
+            );
+        }
+        sheet.set(
+            class("menu"),
+            StateSelector::Normal,
+            StyleRule::new().background(Token::Surface),
+        );
+        sheet.set(
+            class("menu.item"),
+            StateSelector::Normal,
+            StyleRule::new().background(Token::Surface),
+        );
+        for name in ["dialog", "modal", "popover", "notification", "tooltip"] {
+            sheet.set(
+                class(name),
+                StateSelector::Normal,
+                StyleRule::new()
+                    .background(Token::Surface)
+                    .border(Token::Border),
+            );
+        }
+        for name in [
+            "command.ghost",
+            "results.detail",
+            "results.empty",
+            "inspector.name",
+        ] {
+            sheet.set(
+                class(name),
+                StateSelector::Normal,
+                StyleRule::new().foreground(Token::Muted),
+            );
+        }
+        sheet.set(
+            class("command.prompt"),
+            StateSelector::Normal,
+            StyleRule::new().foreground(Token::PrimaryAction).bold(true),
+        );
+        sheet.set(
+            class("inspector.section"),
+            StateSelector::Normal,
+            StyleRule::new().bold(true),
+        );
+        sheet.set(
             class("table.header"),
             StateSelector::Normal,
             StyleRule::new().bold(true),
