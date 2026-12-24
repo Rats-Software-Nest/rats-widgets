@@ -74,3 +74,21 @@ fn catalog_components_draw_through_the_facade() {
     );
     assert_eq!(split_areas(area, &split.view()).1.height, 1);
 }
+
+#[cfg(feature = "tui")]
+#[test]
+fn data_components_draw_through_the_facade() {
+    use rats_widgets::{Draw, core::components::List, data::fit};
+
+    let theme = rats_widgets::core::theme::WidgetTheme::default();
+    let area = ratatui::layout::Rect::new(0, 0, 10, 2);
+    let mut buffer = ratatui::buffer::Buffer::empty(area);
+    let list = List::new(
+        rats_widgets::core::WidgetId::new(1).unwrap(),
+        "Itens",
+        vec!["a".into(), "b".into()],
+    );
+    list.draw(area, &mut buffer, &theme);
+    assert_eq!(buffer[(2, 1)].symbol(), "b");
+    assert_eq!(fit("abcdef", 4), "abc…");
+}

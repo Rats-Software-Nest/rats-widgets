@@ -28,6 +28,11 @@ cada componente com o trait `rats_widgets::Draw` e os estilos do
 | `Card` | Containers | Superfície com borda arredondada, título e rodapé. | Nenhuma |
 | `ScrollArea` | Containers | Setas, PageUp/PageDown, Home/End e roda do mouse rolam dentro do conteúdo. `scroll_into_view` mostra uma faixa. | `ScrollAction::Scrolled { x, y }` |
 | `SplitPane` | Containers | Setas na direção da divisão e arraste do divisor ajustam a fração, entre limites. | `SplitAction::Resized(f64)` |
+| `List` | Dados | Setas, PageUp/PageDown e Home/End movem o cursor, Espaço seleciona e Enter ativa. Uma letra leva à próxima linha que começa com ela. A roda rola sem mover o cursor. | `ListAction::CursorMoved`, `SelectionChanged` e `Activated` |
+| `VirtualList` | Dados | A navegação da lista sobre uma quantidade de linhas; o hospedeiro fornece o texto da janela visível. | `ListAction` |
+| `Table` | Dados | Cabeçalho e linhas com a navegação da lista. Um clique no cabeçalho pede a ordenação da coluna. | `TableAction::Row` e `SortRequested(Sort)` |
+| `DataGrid` | Dados | Tabela com cursor de coluna. Enter ou F2 editam a célula, Enter confirma e Escape descarta. | `GridAction::ColumnMoved`, `CellActivated` e `CellEdited` |
+| `Tree` | Dados | Direita expande ou desce ao filho, Esquerda recolhe ou sobe ao pai, Espaço seleciona, Enter ativa. Nós `lazy` aparecem expansíveis para carga sob demanda. | `TreeAction` com o caminho do nó |
 
 O `Button` TUI existente continua disponível na fachada.
 
@@ -51,6 +56,20 @@ valor continua disponível em `text()`.
 `set_content_size` e `set_viewport_size` e desenha o conteúdo deslocado por
 `offset()`. `SplitPane` só controla a fração e o divisor; os painéis são
 desenhados pelo hospedeiro.
+
+## Dados
+
+Listas, tabelas e árvores compartilham a mesma navegação por linhas. O
+hospedeiro informa a altura com `set_height` (ou `set_size` na tabela, que
+reserva a primeira linha para o cabeçalho), e a visão expõe em `RowsView` o
+cursor, a seleção e a janela visível `offset..offset + viewport`. Só essa
+janela precisa ser desenhada, o que permite listas de milhões de linhas.
+
+`SelectionMode::None` deixa só o cursor, `Single` mantém uma linha e
+`Multiple` aceita Shift para intervalos, Ctrl+clique para alternar e Ctrl+A.
+A tabela não reordena as linhas: a aplicação recebe `SortRequested`, ordena e
+chama `set_rows`. Na árvore, a aplicação preenche os filhos de um nó `lazy` ao
+receber `Expanded`, por `node_mut`, e chama `refresh`.
 
 ## Interação comum
 
@@ -93,6 +112,9 @@ contado a partir do mínimo.
 | `Card` | Borda arredondada sobre `surface`, título em negrito e rodapé à direita. `catalog::card_inner` devolve a área interna. |
 | `ScrollArea` | Barras com polegar proporcional. `catalog::scroll_viewport` devolve a área do conteúdo. |
 | `SplitPane` | Divisor de uma célula. `catalog::split_areas` devolve os painéis e o divisor. |
+| `List` e `VirtualList` | Uma linha por item, com `›` no cursor focado, fundo de seleção e barra de rolagem quando as linhas não cabem. `data::draw_virtual` recebe o texto de cada linha visível. |
+| `Table` e `DataGrid` | Cabeçalho em negrito com `▲` ou `▼` na coluna ordenada, colunas de `layout_columns` com uma célula de espaço e textos cortados com `…`. A célula do cursor da grade usa a classe `grid.cell`. |
+| `Tree` | Recuo de duas células por nível e `▸` ou `▾` nos nós expansíveis. |
 
 O desenho limpa as células da área antes de escrever. Componentes invisíveis e
 áreas fora do buffer não são desenhados. As classes de estilo seguem o nome do
@@ -136,13 +158,14 @@ fn raster_layers(&self) -> Vec<RasterLayer> {
 ```sh
 COLORTERM=truecolor cargo run --example tui_components --jobs 5
 COLORTERM=truecolor cargo run --example tui_catalog --jobs 5
+COLORTERM=truecolor cargo run --example tui_data --jobs 5
 ```
 
 ## Limitações e próximas etapas
 
 - Grid e Stack são servidos pelos layouts do crate de layout.
-- Os componentes de dados e sobreposições (listas, tabelas, árvores, menus,
-  diálogos) seguem na Fase 9.
+- Navegação, sobreposições e componentes especializados seguem nas próximas
+  partes da Fase 9.
 - Os componentes TUI antigos (`TextField`, `TextArea`, `Menu`,
   `CommandPalette`) mantêm a API com `&Theme`.
 - O desenho GUI dos componentes depende do backend da Fase 8.

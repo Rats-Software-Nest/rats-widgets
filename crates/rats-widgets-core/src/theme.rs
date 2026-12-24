@@ -527,6 +527,11 @@ impl Default for StyleSheet {
             StyleRule::new().foreground(Token::Muted),
         );
         sheet.set(
+            class("table.header"),
+            StateSelector::Normal,
+            StyleRule::new().bold(true),
+        );
+        sheet.set(
             class("input.placeholder"),
             StateSelector::Normal,
             StyleRule::new().foreground(Token::Muted),

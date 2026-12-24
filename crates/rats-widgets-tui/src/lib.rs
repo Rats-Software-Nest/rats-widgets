@@ -4,6 +4,7 @@ mod button;
 pub mod catalog;
 pub mod color;
 pub mod components;
+pub mod data;
 mod dialog;
 pub mod input;
 #[cfg(feature = "raster-layer")]
