@@ -49,3 +49,8 @@ O catálogo da Fase 7 foi completado com TextInput, SearchInput, Autocomplete, S
 ## Fase 8 — imagens
 
 A camada raster aprovada para o rats-wak entrou primeiro pela parte de imagens da Fase 8. `Image` vive no núcleo, sem dependência de backend. O desenho em células reaproveita o `Raster`, que ganhou os modos `Fill` e `Cover`. A ponte para o rats-wgpu fica no backend Ratatui (feature `raster-layer`), porque o rats-wgpu atual é um backend Ratatui e o `rats-widgets-gui` precisa continuar sem Ratatui no grafo, como o `check-features.sh` exige. A decodificação de PNG e JPEG é opcional (`decode`) e limitada; SVG, fórmulas e diagramas ficam com a aplicação. Formas, texto e hit testing gráficos continuam pendentes.
+
+## Fase 9
+
+A primeira parte da Fase 9 adiciona os componentes de dados. `Rows`, interno ao núcleo, concentra cursor, deslocamento, janela visível e seleção (nenhuma, única ou múltipla, com intervalos por Shift, alternância por Ctrl e Ctrl+A), e é compartilhado por List, VirtualList, Table, DataGrid e Tree. A virtualização vem da janela: os renderizadores desenham só `offset..offset + viewport`, e `draw_virtual` pede ao hospedeiro apenas o texto dessas linhas. Table pede a ordenação à aplicação pelo cabeçalho ou por `request_sort`, sem reordenar dados. DataGrid edita células com o mesmo `TextEdit` dos campos de texto. Tree guarda nós aninhados, recalcula as linhas visíveis ao expandir e emite `Expanded` para carga sob demanda. O módulo TUI `data` desenha os componentes com barra de rolagem quando as linhas não cabem. Navegação, sobreposições e componentes especializados seguem nas próximas partes da fase.
+

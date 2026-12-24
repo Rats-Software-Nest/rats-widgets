@@ -7,10 +7,12 @@
 mod choice;
 mod containers;
 mod controls;
+mod data;
 mod display;
 mod image;
 mod interaction;
 mod number;
+mod rows;
 mod text;
 
 pub use choice::{Select, SelectAction, SelectView};
@@ -22,6 +24,11 @@ pub use controls::{
     Checkbox, RadioAction, RadioGroup, RadioView, Range, Slider, SliderAction, SliderView, Switch,
     ToggleAction, ToggleView,
 };
+pub use data::{
+    Column, ColumnWidth, DataGrid, GridAction, List, ListAction, ListView, Sort, Table,
+    TableAction, TableView, Tree, TreeAction, TreeNode, TreePath, TreeRow, TreeView, VirtualList,
+    layout_columns,
+};
 pub use display::{
     Badge, BadgeView, Label, Panel, PanelView, ProgressBar, ProgressView, Spinner, SpinnerView,
     Tone,
@@ -31,6 +38,7 @@ pub use image::{DecodeError, DecodeLimits};
 pub use image::{Image, ImageData, ImageFit, ImageView};
 pub use interaction::{Gesture, Interaction};
 pub use number::{NumberAction, NumberInput, NumberView};
+pub use rows::{RowsView, SelectionMode};
 pub use text::{
     Autocomplete, AutocompleteAction, AutocompleteView, CompositionView, SearchInput, TextAction,
     TextEdit, TextInput, TextView,
