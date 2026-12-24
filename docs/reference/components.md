@@ -45,6 +45,10 @@ cada componente com o trait `rats_widgets::Draw` e os estilos do
 | `Tooltip` | Sobreposições | Aparece após o atraso com `hover` e `advance`; some com `leave` ou qualquer tecla. Não recebe foco. | Nenhuma |
 | `Dropdown` | Sobreposições | Botão que abre um menu abaixo; Enter, Espaço, Baixo ou clique abrem, e ativar ou dispensar fecha. | `MenuAction` |
 | `Notifications` | Sobreposições | Pilha com limite e expiração por `advance`. Com foco, Cima e Baixo percorrem e Escape ou Delete dispensam. | `NotificationAction::Dismissed(id)` |
+| `CommandInput` | Especializados | Edição de texto com prompt. Cima e Baixo percorrem o histórico, Direita ou End no fim aceitam a sugestão, Enter emite e guarda, Escape limpa. | `CommandAction::Changed` e `Submitted(String)` |
+| `ResultList` | Especializados | Navegação de lista sem seleção; Enter ou clique ativam. Trechos casados ficam em destaque. | `ResultAction::CursorMoved` e `Activated` |
+| `Inspector` | Especializados | Propriedades nome e valor com seções. Enter ou F2 editam valores editáveis, Enter confirma e Escape descarta. | `InspectorAction::CursorMoved`, `Edited` e `Activated` |
+| `OutputBuffer` | Especializados | Saída por acréscimo com tons e limite de linhas. Rolar para cima pausa o acompanhamento do fim; End o retoma. | `OutputAction::FollowChanged(bool)` |
 
 O `Button` TUI existente continua disponível na fachada.
 
@@ -155,6 +159,10 @@ contado a partir do mínimo.
 | `Tooltip` | Uma linha sobre `surface` abaixo da âncora, ou acima quando falta espaço. |
 | `Dropdown` | Botão com `▾` ou `▴` e o menu logo abaixo. |
 | `Notifications` | Caixas de três linhas no canto superior direito, com a borda na cor do tom. |
+| `CommandInput` | Prompt em `primary_action`, texto com cursor e o restante da sugestão apagado. |
+| `ResultList` | Marcador do cursor, título com trechos em `primary_action` e negrito, detalhe apagado e dica à direita. Sem resultados, mostra o texto vazio. |
+| `Inspector` | Seções em negrito e duas colunas; `specialized::inspector_name_width` calcula a coluna de nomes. |
+| `OutputBuffer` | Linhas na cor do tom e `↓` no canto quando o acompanhamento está pausado. |
 
 O desenho limpa as células da área antes de escrever. Componentes invisíveis e
 áreas fora do buffer não são desenhados. As classes de estilo seguem o nome do
@@ -201,12 +209,13 @@ COLORTERM=truecolor cargo run --example tui_catalog --jobs 5
 COLORTERM=truecolor cargo run --example tui_data --jobs 5
 COLORTERM=truecolor cargo run --example tui_navigation --jobs 5
 COLORTERM=truecolor cargo run --example tui_overlays --jobs 5
+COLORTERM=truecolor cargo run --example tui_specialized --jobs 5
 ```
 
 ## Limitações e próximas etapas
 
 - Grid e Stack são servidos pelos layouts do crate de layout.
-- Os componentes especializados seguem na próxima parte da Fase 9.
+- O TerminalView depende do motor do rats-terminal e fica para a Fase 10.
 - Os componentes TUI antigos (`TextField`, `TextArea`, `Menu`,
   `CommandPalette`) mantêm a API com `&Theme`.
 - O desenho GUI dos componentes depende do backend da Fase 8.

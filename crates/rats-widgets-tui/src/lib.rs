@@ -17,6 +17,7 @@ mod palette;
 mod raster;
 pub mod regions;
 pub mod render;
+pub mod specialized;
 mod syntax;
 mod text;
 pub mod theme;

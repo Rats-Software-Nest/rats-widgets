@@ -15,6 +15,7 @@ mod navigation;
 mod number;
 mod overlays;
 mod rows;
+mod specialized;
 mod text;
 
 pub use choice::{Select, SelectAction, SelectView};
@@ -51,6 +52,11 @@ pub use overlays::{
     OverlayAction, Placement, Popover, PopoverView, Tooltip, TooltipView,
 };
 pub use rows::{RowsView, SelectionMode};
+pub use specialized::{
+    CommandAction, CommandInput, CommandView, Inspector, InspectorAction, InspectorView,
+    OutputAction, OutputBuffer, OutputLine, OutputView, Property, ResultAction, ResultItem,
+    ResultList, ResultListView,
+};
 pub use text::{
     Autocomplete, AutocompleteAction, AutocompleteView, CompositionView, SearchInput, TextAction,
     TextEdit, TextInput, TextView,

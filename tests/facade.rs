@@ -136,3 +136,20 @@ fn overlays_draw_through_the_facade() {
     dialog.draw(area, &mut buffer, &theme);
     assert_eq!(buffer[(area.x, area.y)].symbol(), "╭");
 }
+
+#[cfg(feature = "tui")]
+#[test]
+fn specialized_components_draw_through_the_facade() {
+    use rats_widgets::{
+        Draw,
+        core::components::{OutputBuffer, Tone},
+    };
+
+    let theme = rats_widgets::core::theme::WidgetTheme::default();
+    let area = ratatui::layout::Rect::new(0, 0, 10, 1);
+    let mut buffer = ratatui::buffer::Buffer::empty(area);
+    let mut output = OutputBuffer::new(rats_widgets::core::WidgetId::new(1).unwrap(), "Saída");
+    output.append("ok\n", Tone::Success);
+    output.draw(area, &mut buffer, &theme);
+    assert_eq!(buffer[(0, 0)].symbol(), "o");
+}
