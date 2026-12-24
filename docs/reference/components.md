@@ -39,6 +39,12 @@ cada componente com o trait `rats_widgets::Draw` e os estilos do
 | `Breadcrumb` | Navegação | Esquerda e Direita movem o foco entre segmentos, Enter ou clique navegam. | `BreadcrumbAction::Navigate(usize)` |
 | `Sidebar` | Navegação | Navegação de lista; Enter, Espaço ou clique escolhem a seção ativa. Modo compacto só com ícones. | `SidebarAction::Selected(usize)` |
 | `Toolbar` | Navegação | Uma parada de Tab. Esquerda e Direita movem o foco entre itens habilitados, Enter, Espaço ou clique ativam ou alternam. | `ToolbarAction::Activated` e `Toggled` |
+| `Dialog` | Sobreposições | Esquerda e Direita movem entre botões, Enter ou Espaço escolhem, Escape escolhe o botão de cancelar ou dispensa. Fecha após a ação. | `DialogAction::Chosen(usize)` e `Dismissed` |
+| `Modal` | Sobreposições | Container com conteúdo do hospedeiro. Escape vindo dos filhos pede o fechamento quando dispensável. | `OverlayAction::CloseRequested` |
+| `Popover` | Sobreposições | Painel ancorado aberto com `open_at`; Escape fecha. | `OverlayAction::CloseRequested` |
+| `Tooltip` | Sobreposições | Aparece após o atraso com `hover` e `advance`; some com `leave` ou qualquer tecla. Não recebe foco. | Nenhuma |
+| `Dropdown` | Sobreposições | Botão que abre um menu abaixo; Enter, Espaço, Baixo ou clique abrem, e ativar ou dispensar fecha. | `MenuAction` |
+| `Notifications` | Sobreposições | Pilha com limite e expiração por `advance`. Com foco, Cima e Baixo percorrem e Escape ou Delete dispensam. | `NotificationAction::Dismissed(id)` |
 
 O `Button` TUI existente continua disponível na fachada.
 
@@ -85,6 +91,15 @@ de `navigation::tab_widths`, `breadcrumb_widths` e `toolbar_widths`. Os atalhos
 exibidos no menu são só texto: a aplicação os registra no seu mapa de teclas.
 O menu de contexto é desenhado como sobreposição; o hospedeiro entrega o foco a
 ele ao abrir e o devolve quando ele fecha.
+
+## Sobreposições
+
+O hospedeiro desenha as sobreposições por último. Para modais, ele registra a
+camada em `ModalStack` com o foco atual, monta `focus_order` e `hit_test` só
+com os widgets que `allows` aceita e, ao fechar, devolve o foco a `restore` com
+`EventRouter::focus`. Dica e notificações não leem o relógio: o hospedeiro
+chama `advance` com o tempo passado, por exemplo a cada tique do laço de
+eventos.
 
 ## Interação comum
 
@@ -135,6 +150,11 @@ contado a partir do mínimo.
 | `Breadcrumb` | Segmentos separados por ` › `, com o atual em negrito. |
 | `Sidebar` | Ícone, rótulo e selo; no modo compacto, só o ícone centralizado. |
 | `Toolbar` | Ícones, com rótulos opcionais, separadores `│` e alternáveis ligados no estilo de seleção. |
+| `Dialog` | Moldura arredondada com título, mensagem com quebra de linha e botões `[ rótulo ]` à direita; a borda usa a cor do tom. `overlays::dialog_size`, `centered` e `dialog_button_row` calculam o lugar e o clique. |
+| `Modal` e `Popover` | Moldura arredondada sobre `surface`; o conteúdo vai em `overlays::overlay_inner`. O popover fica junto à âncora, no lado preferido ou no oposto. `overlays::dim` escurece o fundo. |
+| `Tooltip` | Uma linha sobre `surface` abaixo da âncora, ou acima quando falta espaço. |
+| `Dropdown` | Botão com `▾` ou `▴` e o menu logo abaixo. |
+| `Notifications` | Caixas de três linhas no canto superior direito, com a borda na cor do tom. |
 
 O desenho limpa as células da área antes de escrever. Componentes invisíveis e
 áreas fora do buffer não são desenhados. As classes de estilo seguem o nome do
@@ -180,13 +200,13 @@ COLORTERM=truecolor cargo run --example tui_components --jobs 5
 COLORTERM=truecolor cargo run --example tui_catalog --jobs 5
 COLORTERM=truecolor cargo run --example tui_data --jobs 5
 COLORTERM=truecolor cargo run --example tui_navigation --jobs 5
+COLORTERM=truecolor cargo run --example tui_overlays --jobs 5
 ```
 
 ## Limitações e próximas etapas
 
 - Grid e Stack são servidos pelos layouts do crate de layout.
-- Sobreposições e componentes especializados seguem nas próximas partes da
-  Fase 9.
+- Os componentes especializados seguem na próxima parte da Fase 9.
 - Os componentes TUI antigos (`TextField`, `TextArea`, `Menu`,
   `CommandPalette`) mantêm a API com `&Theme`.
 - O desenho GUI dos componentes depende do backend da Fase 8.

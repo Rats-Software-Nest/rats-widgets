@@ -553,6 +553,15 @@ impl Default for StyleSheet {
             StateSelector::Normal,
             StyleRule::new().background(Token::Surface),
         );
+        for name in ["dialog", "modal", "popover", "notification", "tooltip"] {
+            sheet.set(
+                class(name),
+                StateSelector::Normal,
+                StyleRule::new()
+                    .background(Token::Surface)
+                    .border(Token::Border),
+            );
+        }
         sheet.set(
             class("table.header"),
             StateSelector::Normal,

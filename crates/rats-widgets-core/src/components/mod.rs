@@ -13,6 +13,7 @@ mod image;
 mod interaction;
 mod navigation;
 mod number;
+mod overlays;
 mod rows;
 mod text;
 
@@ -44,6 +45,11 @@ pub use navigation::{
     TabsView, ToolItem, Toolbar, ToolbarAction, ToolbarView,
 };
 pub use number::{NumberAction, NumberInput, NumberView};
+pub use overlays::{
+    Anchor, Dialog, DialogAction, DialogView, Dropdown, DropdownView, Modal, ModalLayer,
+    ModalStack, ModalView, Notification, NotificationAction, Notifications, NotificationsView,
+    OverlayAction, Placement, Popover, PopoverView, Tooltip, TooltipView,
+};
 pub use rows::{RowsView, SelectionMode};
 pub use text::{
     Autocomplete, AutocompleteAction, AutocompleteView, CompositionView, SearchInput, TextAction,
