@@ -445,7 +445,7 @@ pub fn scroll_viewport(area: Rect, view: &ScrollView) -> Rect {
 }
 
 /// Início e tamanho do polegar em uma trilha de `track` células.
-fn thumb(track: u16, offset: f64, content: f64, viewport: f64) -> (u16, u16) {
+pub(crate) fn thumb(track: u16, offset: f64, content: f64, viewport: f64) -> (u16, u16) {
     if track == 0 || content <= 0.0 {
         return (0, 0);
     }
