@@ -11,6 +11,7 @@ pub mod input;
 pub mod layer;
 mod markdown;
 mod menu;
+pub mod navigation;
 mod palette;
 mod raster;
 pub mod regions;

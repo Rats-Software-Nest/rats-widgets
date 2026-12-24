@@ -33,6 +33,12 @@ cada componente com o trait `rats_widgets::Draw` e os estilos do
 | `Table` | Dados | Cabeçalho e linhas com a navegação da lista. Um clique no cabeçalho pede a ordenação da coluna. | `TableAction::Row` e `SortRequested(Sort)` |
 | `DataGrid` | Dados | Tabela com cursor de coluna. Enter ou F2 editam a célula, Enter confirma e Escape descarta. | `GridAction::ColumnMoved`, `CellActivated` e `CellEdited` |
 | `Tree` | Dados | Direita expande ou desce ao filho, Esquerda recolhe ou sobe ao pai, Espaço seleciona, Enter ativa. Nós `lazy` aparecem expansíveis para carga sob demanda. | `TreeAction` com o caminho do nó |
+| `Tabs` | Navegação | Esquerda e Direita trocam a aba de forma circular, Home/End vão às pontas. Abas fecháveis pedem o fechamento por Delete ou clique no `×`. | `TabsAction::Selected` e `CloseRequested` |
+| `Menu` | Navegação | Cima e Baixo pulam separadores e itens desabilitados. Direita abre submenu, Esquerda fecha, Enter ou Espaço ativam, Escape fecha ou dispensa. Uma letra leva ao próximo item. | `MenuAction::Activated(caminho)` e `Dismissed` |
+| `ContextMenu` | Navegação | Menu aberto em uma âncora com `open_at`; fecha ao ativar, ao ser dispensado ou ao perder o foco. | `MenuAction` |
+| `Breadcrumb` | Navegação | Esquerda e Direita movem o foco entre segmentos, Enter ou clique navegam. | `BreadcrumbAction::Navigate(usize)` |
+| `Sidebar` | Navegação | Navegação de lista; Enter, Espaço ou clique escolhem a seção ativa. Modo compacto só com ícones. | `SidebarAction::Selected(usize)` |
+| `Toolbar` | Navegação | Uma parada de Tab. Esquerda e Direita movem o foco entre itens habilitados, Enter, Espaço ou clique ativam ou alternam. | `ToolbarAction::Activated` e `Toggled` |
 
 O `Button` TUI existente continua disponível na fachada.
 
@@ -70,6 +76,15 @@ janela precisa ser desenhada, o que permite listas de milhões de linhas.
 A tabela não reordena as linhas: a aplicação recebe `SortRequested`, ordena e
 chama `set_rows`. Na árvore, a aplicação preenche os filhos de um nó `lazy` ao
 receber `Expanded`, por `node_mut`, e chama `refresh`.
+
+## Navegação
+
+O núcleo não mede texto. Abas, trilha e barra de ferramentas mapeiam o clique
+pelas larguras que o hospedeiro informa em `set_item_widths`; no TUI, elas vêm
+de `navigation::tab_widths`, `breadcrumb_widths` e `toolbar_widths`. Os atalhos
+exibidos no menu são só texto: a aplicação os registra no seu mapa de teclas.
+O menu de contexto é desenhado como sobreposição; o hospedeiro entrega o foco a
+ele ao abrir e o devolve quando ele fecha.
 
 ## Interação comum
 
@@ -115,6 +130,11 @@ contado a partir do mínimo.
 | `List` e `VirtualList` | Uma linha por item, com `›` no cursor focado, fundo de seleção e barra de rolagem quando as linhas não cabem. `data::draw_virtual` recebe o texto de cada linha visível. |
 | `Table` e `DataGrid` | Cabeçalho em negrito com `▲` ou `▼` na coluna ordenada, colunas de `layout_columns` com uma célula de espaço e textos cortados com `…`. A célula do cursor da grade usa a classe `grid.cell`. |
 | `Tree` | Recuo de duas células por nível e `▸` ou `▾` nos nós expansíveis. |
+| `Tabs` | Títulos entre espaços separados por `│`, com `×` nas fecháveis e a ativa no estilo de seleção. |
+| `Menu` e `ContextMenu` | Uma linha por item sobre `surface`, com `✓` nos marcados, atalho à direita, `▸` nos submenus e separadores de linha. Submenus abrem à direita do item, ajustados aos limites por `navigation::place`. `navigation::menu_size` calcula o tamanho de um nível. |
+| `Breadcrumb` | Segmentos separados por ` › `, com o atual em negrito. |
+| `Sidebar` | Ícone, rótulo e selo; no modo compacto, só o ícone centralizado. |
+| `Toolbar` | Ícones, com rótulos opcionais, separadores `│` e alternáveis ligados no estilo de seleção. |
 
 O desenho limpa as células da área antes de escrever. Componentes invisíveis e
 áreas fora do buffer não são desenhados. As classes de estilo seguem o nome do
@@ -159,13 +179,14 @@ fn raster_layers(&self) -> Vec<RasterLayer> {
 COLORTERM=truecolor cargo run --example tui_components --jobs 5
 COLORTERM=truecolor cargo run --example tui_catalog --jobs 5
 COLORTERM=truecolor cargo run --example tui_data --jobs 5
+COLORTERM=truecolor cargo run --example tui_navigation --jobs 5
 ```
 
 ## Limitações e próximas etapas
 
 - Grid e Stack são servidos pelos layouts do crate de layout.
-- Navegação, sobreposições e componentes especializados seguem nas próximas
-  partes da Fase 9.
+- Sobreposições e componentes especializados seguem nas próximas partes da
+  Fase 9.
 - Os componentes TUI antigos (`TextField`, `TextArea`, `Menu`,
   `CommandPalette`) mantêm a API com `&Theme`.
 - O desenho GUI dos componentes depende do backend da Fase 8.

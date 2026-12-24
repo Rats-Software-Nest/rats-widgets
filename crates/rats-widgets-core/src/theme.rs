@@ -527,6 +527,33 @@ impl Default for StyleSheet {
             StyleRule::new().foreground(Token::Muted),
         );
         sheet.set(
+            class("breadcrumb.current"),
+            StateSelector::Normal,
+            StyleRule::new().bold(true),
+        );
+        for name in [
+            "tabs.divider",
+            "toolbar.separator",
+            "breadcrumb.separator",
+            "menu.separator",
+        ] {
+            sheet.set(
+                class(name),
+                StateSelector::Normal,
+                StyleRule::new().foreground(Token::Border),
+            );
+        }
+        sheet.set(
+            class("menu"),
+            StateSelector::Normal,
+            StyleRule::new().background(Token::Surface),
+        );
+        sheet.set(
+            class("menu.item"),
+            StateSelector::Normal,
+            StyleRule::new().background(Token::Surface),
+        );
+        sheet.set(
             class("table.header"),
             StateSelector::Normal,
             StyleRule::new().bold(true),

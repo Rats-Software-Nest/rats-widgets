@@ -11,6 +11,7 @@ mod data;
 mod display;
 mod image;
 mod interaction;
+mod navigation;
 mod number;
 mod rows;
 mod text;
@@ -37,6 +38,11 @@ pub use display::{
 pub use image::{DecodeError, DecodeLimits};
 pub use image::{Image, ImageData, ImageFit, ImageView};
 pub use interaction::{Gesture, Interaction};
+pub use navigation::{
+    Breadcrumb, BreadcrumbAction, BreadcrumbView, ContextMenu, ContextMenuView, Menu, MenuAction,
+    MenuItem, MenuView, Sidebar, SidebarAction, SidebarItem, SidebarView, Tabs, TabsAction,
+    TabsView, ToolItem, Toolbar, ToolbarAction, ToolbarView,
+};
 pub use number::{NumberAction, NumberInput, NumberView};
 pub use rows::{RowsView, SelectionMode};
 pub use text::{
